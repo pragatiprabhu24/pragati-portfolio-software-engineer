@@ -122,8 +122,34 @@ export default defineConfig({
 
 - [ ] **Step 3: Create `src/setupTests.ts`**
 
+jsdom (the test environment) does not implement `window.matchMedia` or `IntersectionObserver` at all — any component that calls either (several will, across later tasks: `useReducedMotion`, `shouldEnableCursor`, `useActiveSection`) throws immediately in a test that doesn't provide one. Individual tests that need specific matching behavior (e.g. simulating a touch device) assign their own `window.matchMedia` mock directly and that override wins for that test; this file only provides safe, non-crashing defaults for tests that mount a larger tree without caring about those specifics (e.g. Task 14's full-`<App />` smoke test).
+
 ```ts
 import '@testing-library/jest-dom/vitest';
+import { vi } from 'vitest';
+
+if (!window.matchMedia) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches: false,
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
+
+if (!('IntersectionObserver' in window)) {
+  class MockIntersectionObserver implements IntersectionObserver {
+    readonly root = null;
+    readonly rootMargin = '';
+    readonly thresholds: ReadonlyArray<number> = [];
+    observe = vi.fn();
+    unobserve = vi.fn();
+    disconnect = vi.fn();
+    takeRecords = () => [];
+  }
+  // @ts-expect-error -- jsdom has no IntersectionObserver; this is a minimal test-only stub
+  window.IntersectionObserver = MockIntersectionObserver;
+}
 ```
 
 - [ ] **Step 4: Create `tsconfig.json`**
