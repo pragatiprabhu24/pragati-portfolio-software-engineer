@@ -8,6 +8,7 @@ import { createEducationRouter } from './education.routes.js';
 import { createProjectsRouter } from './projects.routes.js';
 import { createProfileRouter } from './profile.routes.js';
 import { createSettingsRouter } from './settings.routes.js';
+import { createContactRouter } from './contact.routes.js';
 
 export function createApiRouter(db: Database) {
   const router = Router();
@@ -35,6 +36,8 @@ export function createApiRouter(db: Database) {
 
   router.use('/settings', createSettingsRouter(db));
   router.use('/admin/settings', createSettingsRouter(db));
+
+  router.use('/', createContactRouter(db));
 
   return router;
 }
