@@ -24,7 +24,7 @@ export function Cursor() {
       current.current.x += (target.current.x - current.current.x) * 0.2;
       current.current.y += (target.current.y - current.current.y) * 0.2;
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${current.current.x}px, ${current.current.y}px, 0)`;
+        dotRef.current.style.transform = `translate3d(${current.current.x}px, ${current.current.y}px, 0) translate(-50%, -50%)`;
       }
       frame = requestAnimationFrame(tick);
     }
@@ -44,7 +44,7 @@ export function Cursor() {
     <div
       ref={dotRef}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[200] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent transition-[width,height] duration-200"
+      className="pointer-events-none fixed left-0 top-0 z-[200] rounded-full border border-accent transition-[width,height] duration-200"
       style={{ width: hovering ? 48 : 10, height: hovering ? 48 : 10 }}
     />
   );

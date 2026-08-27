@@ -2,22 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Color tokens hold space-separated RGB channel triples (not hex) so Tailwind's
+   alpha-modifier syntax works, e.g. bg-bg/70 -> rgb(var(--bg) / 0.7). See
+   tailwind.config.ts, where each token is wrapped as rgb(var(--x) / <alpha-value>).
+   --border is intentionally kept as a literal rgba() value: it already bakes in
+   its own alpha and is never referenced via Tailwind's alpha-modifier syntax
+   (bg-border/NN, text-border/NN, etc. are not used anywhere in this codebase),
+   so converting it would add churn with no benefit. */
 :root {
-  --bg: #0b0b0e;
-  --bg-surface: #131318;
-  --fg: #f2f1ed;
-  --fg-muted: #9a9aa2;
-  --accent: #7c6ff5;
+  --bg: 11 11 14;
+  --bg-surface: 19 19 24;
+  --fg: 242 241 237;
+  --fg-muted: 154 154 162;
+  --accent: 124 111 245;
   --border: rgba(242, 241, 237, 0.12);
   --font-heading: 'Sora', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
 
 [data-theme='light'] {
-  --bg: #f2f1ed;
-  --bg-surface: #ffffff;
-  --fg: #0b0b0e;
-  --fg-muted: #5a5a63;
+  --bg: 242 241 237;
+  --bg-surface: 255 255 255;
+  --fg: 11 11 14;
+  --fg-muted: 90 90 99;
   --border: rgba(11, 11, 14, 0.12);
 }
 
@@ -27,6 +34,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Matches the Navbar's h-16 (64px) fixed height so anchor-nav jumps don't
+     land section headings underneath it. */
+  scroll-padding-top: 4rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
