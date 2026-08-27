@@ -21,9 +21,4 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
   return result.data;
 }
 
-export let env: Env;
-try {
-  env = loadEnv();
-} catch {
-  // Initialization deferred - will be loaded by app code in production
-}
+export const env = loadEnv();

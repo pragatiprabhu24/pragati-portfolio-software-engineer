@@ -21,6 +21,7 @@ describe('loadEnv', () => {
   });
 
   it('throws when a required variable is missing', () => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { JWT_SECRET, ...rest } = validSource;
     expect(() => loadEnv(rest)).toThrow();
   });
