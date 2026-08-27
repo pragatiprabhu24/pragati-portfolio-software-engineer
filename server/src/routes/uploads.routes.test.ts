@@ -38,6 +38,15 @@ describe('uploads route', () => {
     expect(res.body.url).toMatch(/^\/uploads\//);
   });
 
+  it('serves uploaded files with an X-Content-Type-Options: nosniff header', async () => {
+    const upload = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', Buffer.from('fake-image-bytes'), 'test.png');
+    const served = await request(app).get(upload.body.url);
+    expect(served.headers['x-content-type-options']).toBe('nosniff');
+  });
+
   it('rejects a non-image file', async () => {
     const res = await request(app)
       .post('/api/admin/uploads')
@@ -52,6 +61,30 @@ describe('uploads route', () => {
       .post('/api/admin/uploads')
       .set('Cookie', [`admin_token=${token}`])
       .attach('file', oversized, 'big.png');
+    expect(res.status).toBe(400);
+  });
+
+  it('derives the saved extension from the validated mimetype, not the attacker-controlled filename', async () => {
+    const res = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', Buffer.from('<script>alert(1)</script>'), {
+        filename: 'payload.html',
+        contentType: 'image/png',
+      });
+    expect(res.status).toBe(201);
+    expect(res.body.url).not.toMatch(/\.html$/);
+    expect(res.body.url).toMatch(/\.png$/);
+  });
+
+  it('rejects an SVG upload (can embed executable script content)', async () => {
+    const res = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'), {
+        filename: 'image.svg',
+        contentType: 'image/svg+xml',
+      });
     expect(res.status).toBe(400);
   });
 });
