@@ -53,4 +53,21 @@ describe('apiFetch', () => {
 
     await expect(apiFetch('/api/broken')).rejects.toThrow('Request failed with status 500');
   });
+
+  it('preserves both default and custom headers', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    global.fetch = fetchMock;
+
+    await apiFetch('/api/data', { headers: { 'X-Custom': 'value' } });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/api/data'),
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          'Content-Type': 'application/json',
+          'X-Custom': 'value',
+        }),
+      }),
+    );
+  });
 });
