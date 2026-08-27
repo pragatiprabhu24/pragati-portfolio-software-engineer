@@ -5,6 +5,7 @@ import { createSocialLinksRouter } from './socialLinks.routes.js';
 import { createExperiencesRouter } from './experiences.routes.js';
 import { createSkillsRouter } from './skills.routes.js';
 import { createEducationRouter } from './education.routes.js';
+import { createProjectsRouter } from './projects.routes.js';
 
 export function createApiRouter(db: Database) {
   const router = Router();
@@ -23,6 +24,9 @@ export function createApiRouter(db: Database) {
 
   router.use('/education', createEducationRouter(db));
   router.use('/admin/education', createEducationRouter(db));
+
+  router.use('/projects', createProjectsRouter(db));
+  router.use('/admin/projects', createProjectsRouter(db));
 
   return router;
 }
