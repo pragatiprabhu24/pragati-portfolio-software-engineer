@@ -45,4 +45,13 @@ describe('uploads route', () => {
       .attach('file', Buffer.from('not an image'), 'test.txt');
     expect(res.status).toBe(400);
   });
+
+  it('rejects a file over the 5MB size limit', async () => {
+    const oversized = Buffer.alloc(6 * 1024 * 1024);
+    const res = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', oversized, 'big.png');
+    expect(res.status).toBe(400);
+  });
 });
