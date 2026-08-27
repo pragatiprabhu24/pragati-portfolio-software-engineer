@@ -32,6 +32,10 @@ const FONT_STACKS: Record<FontKey, FontStack> = {
   'jetbrains-mono': { family: '"JetBrains Mono", ui-monospace, monospace' },
 };
 
+// Used when `key` doesn't match any known stack (e.g. an unrecognized/undefined
+// value from the backend) so callers never have to handle an `undefined` result.
+const FALLBACK_STACK: FontStack = { family: 'system-ui, sans-serif' };
+
 export function getFontStack(key: FontKey): FontStack {
-  return FONT_STACKS[key];
+  return FONT_STACKS[key] ?? FALLBACK_STACK;
 }

@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { apiFetch } from './client';
+import { asArray } from './utils';
 import type { Project } from '@/types';
 
 export function fetchProjects(): Promise<Project[]> {
-  return apiFetch<Project[]>('/api/projects');
+  return apiFetch<unknown>('/api/projects').then((d) => asArray<Project>(d));
 }
 
 export function fetchProjectBySlug(slug: string): Promise<Project> {
