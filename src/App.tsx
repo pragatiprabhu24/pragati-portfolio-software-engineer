@@ -1,5 +1,13 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
+
 function App() {
-  return <div data-testid="app-root" />;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <div data-testid="app-root" />
+    </QueryClientProvider>
+  );
 }
 
 export default App;
