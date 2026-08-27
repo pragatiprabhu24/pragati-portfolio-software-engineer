@@ -9,12 +9,14 @@ import { LoadingScreen } from '@/components/LoadingScreen';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Home } from '@/pages/Home';
 import { useTheme } from '@/hooks/useTheme';
+import { useDocumentHead } from '@/hooks/useDocumentHead';
 
 const queryClient = new QueryClient();
 
 function Shell() {
   const [loaded, setLoaded] = useState(false);
   useTheme();
+  useDocumentHead();
   const handleLoadingComplete = useCallback(() => setLoaded(true), []);
 
   return (
