@@ -6,7 +6,12 @@ export function validate(schema: ZodSchema): RequestHandler {
   return (req, _res, next) => {
     const result = schema.safeParse(req.body);
     if (!result.success) {
-      next(new AppError(400, result.error.issues.map((i) => i.message).join('; ')));
+      next(
+        new AppError(
+          400,
+          result.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; '),
+        ),
+      );
       return;
     }
     req.body = result.data;

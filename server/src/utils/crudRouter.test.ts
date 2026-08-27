@@ -76,4 +76,75 @@ describe('createCrudRouter', () => {
     expect(res.status).toBe(404);
     expect(res.body.error.message).toBeTruthy();
   });
+
+  it('sets updatedAt on PUT even though the column default only applies on INSERT', async () => {
+    const create = await request(app)
+      .post('/social-links')
+      .set('Cookie', [`admin_token=${token}`])
+      .send({ platform: 'mastodon', url: 'https://mastodon.social/@x' });
+    const createdUpdatedAt = create.body.updatedAt;
+
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const update = await request(app)
+      .put(`/social-links/${create.body.id}`)
+      .set('Cookie', [`admin_token=${token}`])
+      .send({ platform: 'mastodon2' });
+    expect(update.status).toBe(200);
+    expect(update.body.updatedAt).not.toBe(createdUpdatedAt);
+  });
+
+  it('stamps createdAt in ISO 8601 format', async () => {
+    const create = await request(app)
+      .post('/social-links')
+      .set('Cookie', [`admin_token=${token}`])
+      .send({ platform: 'iso-check', url: 'https://example.com' });
+    expect(create.body.createdAt).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+  });
+});
+
+describe('createCrudRouter readOnly / requireAuthOnRead options', () => {
+  let app: express.Express;
+  let token: string;
+
+  beforeAll(async () => {
+    const { db } = await pushSchema(':memory:');
+    const typedDb = db as unknown as Database;
+    token = signAdminToken({ sub: 1, email: 'admin@example.com' });
+
+    const createSchema = z.object({ platform: z.string().min(1), url: z.string().url(), sortOrder: z.number().default(0) });
+    const updateSchema = createSchema.partial();
+
+    app = express();
+    app.use(express.json());
+    app.use(cookieParser());
+    app.use(
+      '/public/social-links',
+      createCrudRouter({ db: typedDb, table: socialLinks, createSchema, updateSchema, readOnly: true }),
+    );
+    app.use(
+      '/admin/social-links',
+      createCrudRouter({ db: typedDb, table: socialLinks, createSchema, updateSchema, requireAuthOnRead: true }),
+    );
+    app.use(errorHandler);
+  });
+
+  it('readOnly router only registers GET / (no write routes) and stays unauthenticated', async () => {
+    const get = await request(app).get('/public/social-links');
+    expect(get.status).toBe(200);
+
+    const post = await request(app)
+      .post('/public/social-links')
+      .set('Cookie', [`admin_token=${token}`])
+      .send({ platform: 'x', url: 'https://x.com' });
+    expect(post.status).toBe(404); // route doesn't exist on the readOnly instance
+  });
+
+  it('requireAuthOnRead router rejects GET / without auth and allows it with auth', async () => {
+    const unauthed = await request(app).get('/admin/social-links');
+    expect(unauthed.status).toBe(401);
+
+    const authed = await request(app).get('/admin/social-links').set('Cookie', [`admin_token=${token}`]);
+    expect(authed.status).toBe(200);
+  });
 });

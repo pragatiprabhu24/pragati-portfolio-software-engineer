@@ -44,6 +44,24 @@ describe('profile and settings routes', () => {
     });
   });
 
+  it('sets updatedAt on PUT even though the column default only applies on INSERT', async () => {
+    const before = await request(app).get('/api/settings');
+    const beforeUpdatedAt = before.body.updatedAt;
+
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    const res = await request(app)
+      .put('/api/admin/settings')
+      .set('Cookie', [`admin_token=${token}`])
+      .send({ heroHeadline: 'New Headline' });
+    expect(res.status).toBe(200);
+    expect(res.body.updatedAt).not.toBe(beforeUpdatedAt);
+  });
+
+  it('rejects GET /api/admin/profile and /api/admin/settings without auth', async () => {
+    await request(app).get('/api/admin/profile').expect(401);
+    await request(app).get('/api/admin/settings').expect(401);
+  });
 });
 
 describe('profile route when no profile row exists', () => {

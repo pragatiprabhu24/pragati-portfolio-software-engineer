@@ -26,4 +26,21 @@ describe('validate', () => {
     const res = await request(buildApp()).post('/thing').send({ name: '' });
     expect(res.status).toBe(400);
   });
+
+  it('names the offending field in the error message', async () => {
+    const res = await request(buildApp()).post('/thing').send({ name: '' });
+    expect(res.body.error.message).toContain('name:');
+  });
+
+  it('names each offending field when multiple fields fail', async () => {
+    const multiFieldSchema = z.object({ a: z.string().min(1), b: z.string().min(1) });
+    const app = express();
+    app.use(express.json());
+    app.post('/thing', validate(multiFieldSchema), (req, res) => res.json({ received: req.body }));
+    app.use(errorHandler);
+
+    const res = await request(app).post('/thing').send({ a: '', b: '' });
+    expect(res.body.error.message).toContain('a:');
+    expect(res.body.error.message).toContain('b:');
+  });
 });

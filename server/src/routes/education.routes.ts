@@ -13,6 +13,11 @@ const createSchema = z.object({
 });
 const updateSchema = createSchema.partial();
 
-export function createEducationRouter(db: Database) {
-  return createCrudRouter({ db, table: education, createSchema, updateSchema });
+export interface EducationRouterOptions {
+  readOnly?: boolean;
+  requireAuthOnRead?: boolean;
+}
+
+export function createEducationRouter(db: Database, options: EducationRouterOptions = {}) {
+  return createCrudRouter({ db, table: education, createSchema, updateSchema, ...options });
 }

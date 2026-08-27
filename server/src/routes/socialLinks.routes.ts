@@ -10,6 +10,11 @@ const createSchema = z.object({
 });
 const updateSchema = createSchema.partial();
 
-export function createSocialLinksRouter(db: Database) {
-  return createCrudRouter({ db, table: socialLinks, createSchema, updateSchema });
+export interface SocialLinksRouterOptions {
+  readOnly?: boolean;
+  requireAuthOnRead?: boolean;
+}
+
+export function createSocialLinksRouter(db: Database, options: SocialLinksRouterOptions = {}) {
+  return createCrudRouter({ db, table: socialLinks, createSchema, updateSchema, ...options });
 }

@@ -10,12 +10,26 @@ const createSchema = z.object({
   startDate: z.string().min(1),
   endDate: z.string().nullable().default(null),
   description: z.string().min(1),
-  technologies: z.string().default('[]'),
-  highlights: z.string().default('[]'),
+  technologies: z.array(z.string()).default([]),
+  highlights: z.array(z.string()).default([]),
   sortOrder: z.number().int().default(0),
 });
 const updateSchema = createSchema.partial();
 
-export function createExperiencesRouter(db: Database) {
-  return createCrudRouter({ db, table: experiences, createSchema, updateSchema });
+const JSON_ARRAY_FIELDS = ['technologies', 'highlights'] as const;
+
+export interface ExperiencesRouterOptions {
+  readOnly?: boolean;
+  requireAuthOnRead?: boolean;
+}
+
+export function createExperiencesRouter(db: Database, options: ExperiencesRouterOptions = {}) {
+  return createCrudRouter({
+    db,
+    table: experiences,
+    createSchema,
+    updateSchema,
+    jsonArrayFields: JSON_ARRAY_FIELDS,
+    ...options,
+  });
 }

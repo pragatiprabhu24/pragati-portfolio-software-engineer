@@ -12,6 +12,11 @@ const createSchema = z.object({
 });
 const updateSchema = createSchema.partial();
 
-export function createSkillsRouter(db: Database) {
-  return createCrudRouter({ db, table: skills, createSchema, updateSchema });
+export interface SkillsRouterOptions {
+  readOnly?: boolean;
+  requireAuthOnRead?: boolean;
+}
+
+export function createSkillsRouter(db: Database, options: SkillsRouterOptions = {}) {
+  return createCrudRouter({ db, table: skills, createSchema, updateSchema, ...options });
 }

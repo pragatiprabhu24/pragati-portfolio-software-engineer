@@ -1,9 +1,15 @@
 import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
 import { sql } from 'drizzle-orm';
 
+// SQLite's bare `current_timestamp` renders as "YYYY-MM-DD HH:MM:SS" (no `T`,
+// no `Z`), which is not valid ISO 8601 and is ambiguous about timezone
+// (some clients parse it as local time, others reject it outright). Format
+// explicitly as ISO 8601 UTC instead.
+const isoNow = sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`;
+
 const timestamps = {
-  createdAt: text('created_at').notNull().default(sql`(current_timestamp)`),
-  updatedAt: text('updated_at').notNull().default(sql`(current_timestamp)`),
+  createdAt: text('created_at').notNull().default(isoNow),
+  updatedAt: text('updated_at').notNull().default(isoNow),
 };
 
 export const adminUsers = sqliteTable('admin_users', {
@@ -104,5 +110,5 @@ export const contactMessages = sqliteTable('contact_messages', {
   subject: text('subject').notNull(),
   message: text('message').notNull(),
   isRead: integer('is_read', { mode: 'boolean' }).notNull().default(false),
-  createdAt: text('created_at').notNull().default(sql`(current_timestamp)`),
+  createdAt: text('created_at').notNull().default(isoNow),
 });
