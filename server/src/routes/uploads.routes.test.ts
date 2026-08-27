@@ -1,0 +1,48 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import request from 'supertest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pushSchema } from '../db/push.js';
+import { createApp } from '../app.js';
+import { signAdminToken } from '../utils/jwt.js';
+import type { Database } from '../db/client.js';
+
+describe('uploads route', () => {
+  let app: ReturnType<typeof createApp>;
+  let token: string;
+  let tmpDir: string;
+
+  beforeAll(async () => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uploads-test-'));
+    process.env.UPLOAD_DIR = tmpDir;
+    const { db } = await pushSchema(':memory:');
+    app = createApp(db as unknown as Database);
+    token = signAdminToken({ sub: 1, email: 'admin@example.com' });
+  });
+
+  afterAll(() => {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('rejects an unauthenticated upload', async () => {
+    await request(app).post('/api/admin/uploads').attach('file', Buffer.from('fake'), 'test.png').expect(401);
+  });
+
+  it('accepts an authenticated image upload and returns a URL', async () => {
+    const res = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', Buffer.from('fake-image-bytes'), 'test.png');
+    expect(res.status).toBe(201);
+    expect(res.body.url).toMatch(/^\/uploads\//);
+  });
+
+  it('rejects a non-image file', async () => {
+    const res = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', Buffer.from('not an image'), 'test.txt');
+    expect(res.status).toBe(400);
+  });
+});

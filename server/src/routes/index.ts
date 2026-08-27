@@ -9,6 +9,8 @@ import { createProjectsRouter } from './projects.routes.js';
 import { createProfileRouter } from './profile.routes.js';
 import { createSettingsRouter } from './settings.routes.js';
 import { createContactRouter } from './contact.routes.js';
+import { createUploadsRouter } from './uploads.routes.js';
+import { env } from '../config/env.js';
 
 export function createApiRouter(db: Database) {
   const router = Router();
@@ -38,6 +40,8 @@ export function createApiRouter(db: Database) {
   router.use('/admin/settings', createSettingsRouter(db));
 
   router.use('/', createContactRouter(db));
+
+  router.use('/admin/uploads', createUploadsRouter(env.UPLOAD_DIR));
 
   return router;
 }
