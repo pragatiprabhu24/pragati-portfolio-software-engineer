@@ -7,6 +7,10 @@ if (!window.matchMedia) {
     media: query,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
+    // Deprecated aliases still called internally by framer-motion's
+    // reduced-motion detection when mounting motion components in jsdom.
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
   }));
 }
 
