@@ -61,4 +61,19 @@ describe('createCrudRouter', () => {
     const list = await request(app).get('/social-links');
     expect(list.body).toEqual([]);
   });
+
+  it('returns 404 with a JSON error body when updating a nonexistent id', async () => {
+    const res = await request(app)
+      .put('/social-links/999999')
+      .set('Cookie', [`admin_token=${token}`])
+      .send({ platform: 'x' });
+    expect(res.status).toBe(404);
+    expect(res.body.error.message).toBeTruthy();
+  });
+
+  it('returns 404 with a JSON error body when deleting a nonexistent id', async () => {
+    const res = await request(app).delete('/social-links/999999').set('Cookie', [`admin_token=${token}`]);
+    expect(res.status).toBe(404);
+    expect(res.body.error.message).toBeTruthy();
+  });
 });
