@@ -7,7 +7,7 @@ interface AnimatedTextProps {
 }
 
 export function AnimatedText({ children, as = 'p', className }: AnimatedTextProps) {
-  const ref = useTextReveal<HTMLHeadingElement | HTMLParagraphElement>();
+  const ref = useTextReveal<HTMLHeadingElement | HTMLParagraphElement>(children);
   const Tag = as;
   return (
     <Tag ref={ref} className={className}>

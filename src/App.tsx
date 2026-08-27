@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Cursor } from '@/components/Cursor';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { LoadingScreen } from '@/components/LoadingScreen';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Home } from '@/pages/Home';
 import { useTheme } from '@/hooks/useTheme';
 
@@ -13,14 +15,19 @@ const queryClient = new QueryClient();
 function Shell() {
   const [loaded, setLoaded] = useState(false);
   useTheme();
+  const handleLoadingComplete = useCallback(() => setLoaded(true), []);
 
   return (
     <div data-testid="app-root">
-      {!loaded && <LoadingScreen onComplete={() => setLoaded(true)} />}
+      {!loaded && <LoadingScreen onComplete={handleLoadingComplete} />}
       <Cursor />
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        {/* No dedicated 404 page exists in this plan's scope; vercel.json rewrites
+            every unknown path to index.html, so fall back to Home rather than
+            leaving unmatched routes unhandled. A real 404 page is a follow-up. */}
+        <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
     </div>
@@ -31,7 +38,11 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <Shell />
+        <ErrorBoundary>
+          <MotionConfig reducedMotion="user">
+            <Shell />
+          </MotionConfig>
+        </ErrorBoundary>
       </BrowserRouter>
     </QueryClientProvider>
   );

@@ -54,11 +54,23 @@ describe('apiFetch', () => {
     await expect(apiFetch('/api/broken')).rejects.toThrow('Request failed with status 500');
   });
 
-  it('preserves both default and custom headers', async () => {
+  it('does not send Content-Type on a bodyless (GET) request, but preserves custom headers', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
     global.fetch = fetchMock;
 
     await apiFetch('/api/data', { headers: { 'X-Custom': 'value' } });
+
+    const [, options] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const headers = options.headers as Record<string, string>;
+    expect(headers['X-Custom']).toBe('value');
+    expect(headers['Content-Type']).toBeUndefined();
+  });
+
+  it('defaults Content-Type to application/json for a request with a body', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    global.fetch = fetchMock;
+
+    await apiFetch('/api/data', { method: 'POST', body: JSON.stringify({ a: 1 }), headers: { 'X-Custom': 'value' } });
 
     expect(fetchMock).toHaveBeenCalledWith(
       expect.stringContaining('/api/data'),
@@ -67,6 +79,24 @@ describe('apiFetch', () => {
           'Content-Type': 'application/json',
           'X-Custom': 'value',
         }),
+      }),
+    );
+  });
+
+  it('lets a caller-supplied Content-Type header win over the default', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    global.fetch = fetchMock;
+
+    await apiFetch('/api/data', {
+      method: 'POST',
+      body: 'plain text',
+      headers: { 'Content-Type': 'text/plain' },
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/api/data'),
+      expect.objectContaining({
+        headers: expect.objectContaining({ 'Content-Type': 'text/plain' }),
       }),
     );
   });

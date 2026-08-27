@@ -5,7 +5,7 @@ Premium, animated developer portfolio with an admin-editable CMS backend.
 ## Tech stack
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS, Framer Motion, GSAP, TanStack Query, React Router
-- Backend: see `server/README.md` — Express, TypeScript, libSQL/Drizzle, JWT auth
+- Backend: Express, TypeScript, libSQL/Drizzle, JWT auth — see `server/README.md` (on the backend branch; not present in this frontend-only branch)
 
 ## Frontend setup
 
@@ -19,17 +19,17 @@ npm run dev
 
 - `npm run dev` — start the dev server
 - `npm run build` — typecheck + production build
-- `npm run typecheck` — `tsc -b --noEmit`
+- `npm run typecheck` — `tsc -b`
 - `npm run lint` — ESLint
 - `npm test` — Vitest
 
 ## Backend setup
 
-See `server/README.md` for the API, database, and admin auth setup — the frontend needs it running (or its `VITE_API_URL` pointed at a deployed instance) to render any content.
+The API, database, and admin auth setup are documented in `server/README.md` on the backend branch (not present in this frontend-only branch) — the frontend needs a backend instance running (or its `VITE_API_URL` pointed at a deployed instance) to render any content.
 
 ## Deployment
 
-Frontend deploys to Vercel from the repo root (`vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md`.
+Frontend deploys to Vercel from the repo root (`vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md` (on the backend branch).
 
 ## Status
 

@@ -12,15 +12,17 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   useEffect(() => {
     const delay = reducedMotion ? 0 : 1200;
+    // Only start the fade-out here; `onComplete` fires from AnimatePresence's
+    // onExitComplete below once the exit transition has actually finished, so
+    // the parent doesn't unmount this component mid-animation.
     const timer = setTimeout(() => {
       setVisible(false);
-      onComplete();
     }, delay);
     return () => clearTimeout(timer);
-  }, [reducedMotion, onComplete]);
+  }, [reducedMotion]);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence onExitComplete={onComplete}>
       {visible && (
         <motion.div
           exit={{ opacity: 0 }}

@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { gsap, registerGsap } from './gsap';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
-export function useTextReveal<T extends HTMLElement>(): RefObject<T> {
+export function useTextReveal<T extends HTMLElement>(text: string): RefObject<T> {
   const ref = useRef<T>(null);
   const reducedMotion = useReducedMotion();
 
@@ -11,10 +11,22 @@ export function useTextReveal<T extends HTMLElement>(): RefObject<T> {
     if (!node || reducedMotion) return;
 
     registerGsap();
-    const words = node.textContent?.split(' ') ?? [];
-    node.innerHTML = words
-      .map((word) => `<span style="display:inline-block;opacity:0;transform:translateY(1em)">${word}</span>`)
-      .join(' ');
+    const words = text.split(' ');
+    // Build spans via safe DOM APIs (not innerHTML from raw text) so
+    // admin-authored content containing `<`/`>` can never be parsed as markup.
+    const fragment = document.createDocumentFragment();
+    words.forEach((word, index) => {
+      const span = document.createElement('span');
+      span.style.display = 'inline-block';
+      span.style.opacity = '0';
+      span.style.transform = 'translateY(1em)';
+      span.textContent = word;
+      fragment.appendChild(span);
+      if (index < words.length - 1) {
+        fragment.appendChild(document.createTextNode(' '));
+      }
+    });
+    node.replaceChildren(fragment);
 
     const spans = node.querySelectorAll('span');
     const animation = gsap.to(spans, {
@@ -28,7 +40,7 @@ export function useTextReveal<T extends HTMLElement>(): RefObject<T> {
     return () => {
       animation.kill();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, text]);
 
   return ref;
 }

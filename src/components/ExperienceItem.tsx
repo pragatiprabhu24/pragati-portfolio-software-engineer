@@ -13,12 +13,22 @@ function formatRange(start: string, end: string | null): string {
 }
 
 export function ExperienceItem({ experience, expanded, onToggle }: ExperienceItemProps) {
+  const contentId = `experience-content-${experience.id}`;
+
   return (
     <div className="border-b border-border py-8">
-      <button onClick={onToggle} className="flex w-full items-start justify-between gap-6 text-left">
+      <button
+        onClick={onToggle}
+        className="flex w-full items-start justify-between gap-6 text-left"
+        aria-expanded={expanded}
+        aria-controls={contentId}
+      >
         <div>
-          <h3 className="font-heading text-xl font-semibold text-fg">{experience.position}</h3>
-          <p className="mt-1 text-fg-muted">{experience.company}</p>
+          {/* Non-heading/paragraph elements: heading/paragraph semantics inside a
+              <button> would be lost to assistive technology anyway, so span/div
+              keep the same visual styling without the misleading semantics. */}
+          <span className="block font-heading text-xl font-semibold text-fg">{experience.position}</span>
+          <span className="mt-1 block text-fg-muted">{experience.company}</span>
         </div>
         <span className="whitespace-nowrap text-sm text-fg-muted">
           {formatRange(experience.startDate, experience.endDate)}
@@ -27,6 +37,7 @@ export function ExperienceItem({ experience, expanded, onToggle }: ExperienceIte
       <AnimatePresence initial={false}>
         {expanded && (
           <motion.div
+            id={contentId}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
