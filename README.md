@@ -33,4 +33,4 @@ Frontend deploys to Vercel from the repo root (`vercel.json` handles SPA routing
 
 ## Status
 
-Frontend foundation and all public portfolio sections (Hero, About, Experience, Projects, Skills, Education, Contact) are complete, consuming live data from the backend API. The admin dashboard (auth, CRUD management UI) is a follow-up plan.
+Frontend foundation, all public portfolio sections, and the admin dashboard's foundation (authentication, protected routes, layout shell, dashboard overview) are complete. The admin CRUD management pages (Profile, Social Links, Experience, Projects, Skills, Education, Settings, Messages) are a follow-up plan.
