@@ -6,10 +6,10 @@ server/.env
 server/uploads/*
 !server/uploads/.gitkeep
 server/data/*.db
-dist/
-dist-ssr/
+client/dist/
+client/dist-ssr/
 *.local
 .env.*.local
 *.tsbuildinfo
-/vite.config.js
-/vite.config.d.ts
+/client/vite.config.js
+/client/vite.config.d.ts

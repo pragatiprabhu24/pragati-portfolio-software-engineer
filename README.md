@@ -4,16 +4,17 @@ Premium, animated developer portfolio with an admin-editable CMS backend.
 
 ## Tech stack
 
-- Frontend: React, TypeScript, Vite, Tailwind CSS, Framer Motion, GSAP, TanStack Query, React Router
+- Frontend (`client/`): React, TypeScript, Vite, Tailwind CSS, Framer Motion, GSAP, TanStack Query, React Router
 - Backend (`server/`): Express, TypeScript, libSQL/Drizzle, JWT auth — see `server/README.md`
 
 ## Repo layout
 
-This is a single repo containing both projects: the frontend lives at the repo root, the backend lives under `server/`. Each has its own `package.json`, dependencies, and test runner — install and run them separately.
+This is a single repo containing both projects: the frontend lives under `client/`, the backend lives under `server/`. Each has its own `package.json`, dependencies, and test runner — install and run them separately.
 
 ## Frontend setup
 
 ```bash
+cd client
 cp .env.example .env   # set VITE_API_URL to your running backend
 npm install
 npm run dev
@@ -44,7 +45,7 @@ Full API reference, scripts, and production-deployment notes are in `server/READ
 
 ## Deployment
 
-Frontend deploys to Vercel from the repo root (`vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md`.
+Frontend deploys to Vercel with its project root set to `client/` (`client/vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md`.
 
 ## Status
 
