@@ -27,3 +27,10 @@ if (!('IntersectionObserver' in window)) {
   // @ts-expect-error -- jsdom has no IntersectionObserver; this is a minimal test-only stub
   window.IntersectionObserver = MockIntersectionObserver;
 }
+
+// Mock SVGPathElement.getTotalLength() for jsdom compatibility
+if (typeof Element !== 'undefined') {
+  (Element.prototype as any).getTotalLength = function () {
+    return 100;
+  };
+}
