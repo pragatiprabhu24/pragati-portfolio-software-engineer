@@ -8,6 +8,7 @@ import { Footer } from '@/components/Footer';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Home } from '@/pages/Home';
+import { ProjectDetail } from '@/pages/ProjectDetail';
 import { useTheme } from '@/hooks/useTheme';
 import { useDocumentHead } from '@/hooks/useDocumentHead';
 
@@ -26,6 +27,7 @@ function Shell() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
         {/* No dedicated 404 page exists in this plan's scope; vercel.json rewrites
             every unknown path to index.html, so fall back to Home rather than
             leaving unmatched routes unhandled. A real 404 page is a follow-up. */}
