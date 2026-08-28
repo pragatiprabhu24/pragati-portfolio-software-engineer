@@ -5,7 +5,11 @@ Premium, animated developer portfolio with an admin-editable CMS backend.
 ## Tech stack
 
 - Frontend: React, TypeScript, Vite, Tailwind CSS, Framer Motion, GSAP, TanStack Query, React Router
-- Backend: Express, TypeScript, libSQL/Drizzle, JWT auth — see `server/README.md` (on the backend branch; not present in this frontend-only branch)
+- Backend (`server/`): Express, TypeScript, libSQL/Drizzle, JWT auth — see `server/README.md`
+
+## Repo layout
+
+This is a single repo containing both projects: the frontend lives at the repo root, the backend lives under `server/`. Each has its own `package.json`, dependencies, and test runner — install and run them separately.
 
 ## Frontend setup
 
@@ -14,6 +18,8 @@ cp .env.example .env   # set VITE_API_URL to your running backend
 npm install
 npm run dev
 ```
+
+The frontend needs a backend instance running (or its `VITE_API_URL` pointed at a deployed instance) to render any content — see Backend setup below.
 
 ## Frontend scripts
 
@@ -25,11 +31,20 @@ npm run dev
 
 ## Backend setup
 
-The API, database, and admin auth setup are documented in `server/README.md` on the backend branch (not present in this frontend-only branch) — the frontend needs a backend instance running (or its `VITE_API_URL` pointed at a deployed instance) to render any content.
+```bash
+cd server
+cp .env.example .env   # fill in JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+npm install
+npm run db:push
+npm run db:seed
+npm run dev
+```
+
+Full API reference, scripts, and production-deployment notes are in `server/README.md`.
 
 ## Deployment
 
-Frontend deploys to Vercel from the repo root (`vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md` (on the backend branch).
+Frontend deploys to Vercel from the repo root (`vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md`.
 
 ## Status
 
