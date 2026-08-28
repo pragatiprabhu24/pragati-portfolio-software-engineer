@@ -14,6 +14,7 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
       className="grain block w-full rounded-2xl border border-border bg-bg-surface p-8 text-left"
+      data-cursor="hover"
     >
       {/* Non-heading/paragraph elements: heading/paragraph semantics inside a
           <button> would be lost to assistive technology anyway, so span/div
