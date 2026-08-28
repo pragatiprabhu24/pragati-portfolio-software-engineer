@@ -4,7 +4,12 @@ import { useAuth, useLoginMutation } from '@/api/auth';
 import { ApiError } from '@/api/client';
 
 interface LocationState {
-  from?: { pathname: string };
+  from?: string;
+}
+
+function resolveRedirectTarget(state: unknown): string {
+  const from = (state as LocationState | null)?.from;
+  return from && from.startsWith('/admin') ? from : '/admin';
 }
 
 export function AdminLogin() {
@@ -16,7 +21,7 @@ export function AdminLogin() {
   const location = useLocation();
 
   if (!isLoading && isAuthenticated) {
-    const from = (location.state as LocationState | null)?.from?.pathname ?? '/admin';
+    const from = resolveRedirectTarget(location.state);
     return <Navigate to={from} replace />;
   }
 
@@ -26,7 +31,7 @@ export function AdminLogin() {
       { email, password },
       {
         onSuccess: () => {
-          const from = (location.state as LocationState | null)?.from?.pathname ?? '/admin';
+          const from = resolveRedirectTarget(location.state);
           navigate(from, { replace: true });
         },
       },
@@ -46,6 +51,8 @@ export function AdminLogin() {
               id="admin-email"
               type="email"
               required
+              autoComplete="email"
+              autoFocus
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
@@ -59,6 +66,7 @@ export function AdminLogin() {
               id="admin-password"
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"

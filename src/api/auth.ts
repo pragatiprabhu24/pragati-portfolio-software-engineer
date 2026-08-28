@@ -53,7 +53,10 @@ export function useLogoutMutation() {
   return useMutation({
     mutationFn: logoutAdmin,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_ME_QUERY_KEY });
+      queryClient.removeQueries({ queryKey: ADMIN_ME_QUERY_KEY });
+    },
+    onError: (error) => {
+      console.error('Logout request failed', error);
     },
   });
 }

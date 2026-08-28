@@ -21,7 +21,8 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
   }
 
   if (gate === 'redirect') {
-    return <Navigate to="/admin/login" state={{ from: location }} replace />;
+    const from = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to="/admin/login" state={{ from }} replace />;
   }
 
   return <>{children}</>;

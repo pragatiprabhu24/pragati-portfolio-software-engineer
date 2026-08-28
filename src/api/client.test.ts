@@ -12,7 +12,7 @@ describe('apiFetch', () => {
   it('returns parsed JSON on success', async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => ({ hello: 'world' }),
+      text: async () => JSON.stringify({ hello: 'world' }),
     } as unknown as Response);
 
     const result = await apiFetch<{ hello: string }>('/api/health');
@@ -20,7 +20,7 @@ describe('apiFetch', () => {
   });
 
   it('sends credentials: include on every request', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '{}' } as unknown as Response);
     global.fetch = fetchMock;
 
     await apiFetch('/api/health');
@@ -55,7 +55,7 @@ describe('apiFetch', () => {
   });
 
   it('does not send Content-Type on a bodyless (GET) request, but preserves custom headers', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '{}' } as unknown as Response);
     global.fetch = fetchMock;
 
     await apiFetch('/api/data', { headers: { 'X-Custom': 'value' } });
@@ -67,7 +67,7 @@ describe('apiFetch', () => {
   });
 
   it('defaults Content-Type to application/json for a request with a body', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '{}' } as unknown as Response);
     global.fetch = fetchMock;
 
     await apiFetch('/api/data', { method: 'POST', body: JSON.stringify({ a: 1 }), headers: { 'X-Custom': 'value' } });
@@ -84,7 +84,7 @@ describe('apiFetch', () => {
   });
 
   it('lets a caller-supplied Content-Type header win over the default', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) } as unknown as Response);
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, text: async () => '{}' } as unknown as Response);
     global.fetch = fetchMock;
 
     await apiFetch('/api/data', {

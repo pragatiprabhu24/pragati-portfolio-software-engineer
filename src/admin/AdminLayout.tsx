@@ -20,7 +20,7 @@ export function AdminLayout() {
         <div className="border-b border-slate-200 px-6 py-5">
           <p className="font-semibold text-slate-900">Portfolio Admin</p>
         </div>
-        <nav className="space-y-1 px-3 py-4">
+        <nav className="space-y-1 px-3 py-4" aria-label="Admin navigation">
           {ADMIN_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -46,7 +46,8 @@ export function AdminLayout() {
           <p className="text-sm text-slate-500">{admin?.email}</p>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
+            disabled={logoutMutation.isPending}
+            className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
           >
             <LogOut size={16} /> Log out
           </button>

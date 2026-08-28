@@ -3,7 +3,7 @@ import { Pencil, Trash2 } from 'lucide-react';
 import { EmptyState } from './EmptyState';
 
 interface AdminTableColumn<T> {
-  key: string;
+  key: keyof T & string;
   header: string;
   render?: (row: T) => ReactNode;
 }
@@ -18,7 +18,7 @@ interface AdminTableProps<T> {
   emptyMessage?: string;
 }
 
-export function AdminTable<T extends Record<string, unknown>>({
+export function AdminTable<T>({
   columns,
   rows,
   getRowId,
@@ -41,11 +41,15 @@ export function AdminTable<T extends Record<string, unknown>>({
         <thead className="border-b border-slate-200 bg-slate-50">
           <tr>
             {columns.map((column) => (
-              <th key={column.key} className="px-4 py-3 font-medium text-slate-600">
+              <th key={column.key} scope="col" className="px-4 py-3 font-medium text-slate-600">
                 {column.header}
               </th>
             ))}
-            {(onEdit || onDelete) && <th className="px-4 py-3 text-right font-medium text-slate-600">Actions</th>}
+            {(onEdit || onDelete) && (
+              <th scope="col" className="px-4 py-3 text-right font-medium text-slate-600">
+                Actions
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
