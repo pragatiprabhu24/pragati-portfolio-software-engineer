@@ -3,4 +3,5 @@ export interface ContactMessageInput {
   email: string;
   subject: string;
   message: string;
+  website?: string;
 }
