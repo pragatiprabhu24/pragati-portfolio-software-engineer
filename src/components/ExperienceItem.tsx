@@ -45,6 +45,13 @@ export function ExperienceItem({ experience, expanded, onToggle }: ExperienceIte
             className="overflow-hidden"
           >
             <p className="mt-4 text-fg-muted">{experience.description}</p>
+            {experience.highlights.length > 0 && (
+              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-fg-muted">
+                {experience.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            )}
             <div className="mt-4 flex flex-wrap gap-2">
               {experience.technologies.map((tech) => (
                 <Badge key={tech} variant="outline">
