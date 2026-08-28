@@ -30,7 +30,8 @@ if (!('IntersectionObserver' in window)) {
 
 // Mock SVGPathElement.getTotalLength() for jsdom compatibility
 if (typeof Element !== 'undefined') {
-  (Element.prototype as any).getTotalLength = function () {
-    return 100;
-  };
+  (Element.prototype as unknown as { getTotalLength: () => number }).getTotalLength =
+    function () {
+      return 100;
+    };
 }
