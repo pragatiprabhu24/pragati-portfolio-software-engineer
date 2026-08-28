@@ -4,6 +4,7 @@ import { Container } from '@/components/Container';
 import { Badge } from '@/components/Badge';
 import { Reveal } from '@/components/Reveal';
 import { useProject } from '@/api/projects';
+import { asArray } from '@/api/utils';
 
 export function ProjectDetail() {
   const { slug = '' } = useParams<{ slug: string }>();
@@ -30,7 +31,7 @@ export function ProjectDetail() {
 
   return (
     <main className="py-32">
-      <Container className="max-w-3xl">
+      <Container size="prose">
         <Reveal>
           <Link to="/#projects" className="flex items-center gap-2 text-sm text-fg-muted hover:text-fg">
             <ArrowLeft size={16} /> Back to projects
@@ -43,7 +44,7 @@ export function ProjectDetail() {
         </Reveal>
         <Reveal className="mt-10">
           <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
+            {asArray<string>(project.technologies).map((tech) => (
               <Badge key={tech} variant="outline">
                 {tech}
               </Badge>

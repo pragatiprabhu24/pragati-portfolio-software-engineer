@@ -13,7 +13,7 @@ export function Education() {
 
   return (
     <section id="education" className="py-32">
-      <Container className="max-w-2xl">
+      <Container size="narrow">
         <Reveal>
           <SectionHeading eyebrow="Education" title="Foundation." />
         </Reveal>

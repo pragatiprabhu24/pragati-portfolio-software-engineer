@@ -36,7 +36,7 @@ export function Footer() {
           })}
         </div>
         <p className="text-xs text-fg-muted">© {new Date().getFullYear()} Pragati Prabhu. All rights reserved.</p>
-        <a href="#home" className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg">
+        <a href="/#home" className="flex items-center gap-1 text-xs text-fg-muted hover:text-fg">
           <ArrowUp size={14} /> Back to top
         </a>
       </Container>

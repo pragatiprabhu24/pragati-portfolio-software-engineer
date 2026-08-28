@@ -26,14 +26,14 @@ export function Navbar() {
       )}
     >
       <Container className="flex h-16 items-center justify-between">
-        <a href="#home" className="font-heading text-lg font-semibold text-fg">
+        <a href="/#home" className="font-heading text-lg font-semibold text-fg">
           PP
         </a>
         <nav className="hidden gap-8 md:flex" aria-label="Primary">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={`/#${item.id}`}
               className={clsx(
                 'text-sm transition-colors',
                 active === item.id ? 'text-accent' : 'text-fg-muted hover:text-fg',
@@ -58,7 +58,7 @@ export function Navbar() {
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={`/#${item.id}`}
               onClick={() => setMobileOpen(false)}
               className="block py-3 text-base text-fg"
             >

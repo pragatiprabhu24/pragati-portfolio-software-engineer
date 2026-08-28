@@ -25,6 +25,7 @@ export function Contact() {
   function handleChange(field: keyof FormState) {
     return (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setForm((prev) => ({ ...prev, [field]: event.target.value }));
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
     };
   }
 
@@ -41,21 +42,26 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-32">
-      <Container className="max-w-2xl">
+      <Container size="narrow">
         <Reveal>
           <SectionHeading eyebrow="Contact" title="Let's build something meaningful." />
         </Reveal>
         <Reveal y={24} className="mt-12">
           <form onSubmit={handleSubmit} noValidate className="space-y-6">
-            {/* Honeypot: hidden from real users, left blank by them; bots that autofill every field get caught server-side. */}
+            {/* Honeypot: hidden from real users, left blank by them; bots that autofill every field get caught server-side.
+                Not aria-hidden (that combined with tabIndex={-1} trips the aria-hidden-focus a11y rule for a still-focusable
+                element) and not disabled (a disabled field's value never submits, which would defeat the honeypot). */}
+            <label htmlFor="contact-website" className="sr-only">
+              Leave this field blank
+            </label>
             <input
+              id="contact-website"
               type="text"
               name="website"
               value={form.website}
               onChange={handleChange('website')}
               tabIndex={-1}
               autoComplete="off"
-              aria-hidden="true"
               className="absolute -left-[9999px]"
             />
 
