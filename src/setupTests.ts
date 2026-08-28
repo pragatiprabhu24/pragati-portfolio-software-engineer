@@ -28,9 +28,12 @@ if (!('IntersectionObserver' in window)) {
   window.IntersectionObserver = MockIntersectionObserver;
 }
 
-// Mock SVGPathElement.getTotalLength() for jsdom compatibility
-if (typeof Element !== 'undefined') {
-  (Element.prototype as unknown as { getTotalLength: () => number }).getTotalLength =
+// Mock getTotalLength() for jsdom compatibility (SVG line-draw animations call
+// it on <path> elements). This jsdom version has no distinct SVGPathElement
+// constructor — <path> nodes are plain SVGElement instances — so SVGElement.prototype
+// is the narrowest target that actually reaches them, one step down from Element.prototype.
+if (!('getTotalLength' in SVGElement.prototype)) {
+  (SVGElement.prototype as unknown as { getTotalLength: () => number }).getTotalLength =
     function () {
       return 100;
     };

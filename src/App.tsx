@@ -11,8 +11,18 @@ import { Home } from '@/pages/Home';
 import { ProjectDetail } from '@/pages/ProjectDetail';
 import { useTheme } from '@/hooks/useTheme';
 import { useDocumentHead } from '@/hooks/useDocumentHead';
+import { ApiError } from '@/api/client';
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: (failureCount, error) => {
+        if (error instanceof ApiError && error.status === 404) return false;
+        return failureCount < 3;
+      },
+    },
+  },
+});
 
 function Shell() {
   const [loaded, setLoaded] = useState(false);
