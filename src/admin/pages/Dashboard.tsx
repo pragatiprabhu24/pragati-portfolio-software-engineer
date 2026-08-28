@@ -1,0 +1,45 @@
+import { FolderKanban, Briefcase, Sparkles, Mail } from 'lucide-react';
+import { useProjects } from '@/api/projects';
+import { useExperiences } from '@/api/experiences';
+import { useSkills } from '@/api/skills';
+
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  icon: typeof FolderKanban;
+}
+
+function StatCard({ label, value, icon: Icon }: StatCardProps) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="flex items-center gap-3">
+        <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
+          <Icon size={20} />
+        </div>
+        <div>
+          <p className="text-2xl font-semibold text-slate-900">{value}</p>
+          <p className="text-sm text-slate-500">{label}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Dashboard() {
+  const { data: projects = [] } = useProjects();
+  const { data: experiences = [] } = useExperiences();
+  const { data: skills = [] } = useSkills();
+
+  return (
+    <div>
+      <h1 className="text-xl font-semibold text-slate-900">Dashboard</h1>
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard label="Projects" value={projects.length} icon={FolderKanban} />
+        <StatCard label="Experience entries" value={experiences.length} icon={Briefcase} />
+        <StatCard label="Skills" value={skills.length} icon={Sparkles} />
+        {/* Messages count is wired up once the admin messages API hook exists (next plan). */}
+        <StatCard label="Messages" value="—" icon={Mail} />
+      </div>
+    </div>
+  );
+}
