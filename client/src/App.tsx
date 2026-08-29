@@ -12,6 +12,7 @@ import { ProjectDetail } from '@/pages/ProjectDetail';
 import { AdminLogin } from '@/admin/pages/AdminLogin';
 import { AdminLayout } from '@/admin/AdminLayout';
 import { Dashboard } from '@/admin/pages/Dashboard';
+import { Profile } from '@/admin/pages/Profile';
 import { ProtectedRoute } from '@/admin/ProtectedRoute';
 import { EmptyState } from '@/admin/components/EmptyState';
 import { useTheme } from '@/hooks/useTheme';
@@ -68,6 +69,7 @@ function Shell() {
         }
       >
         <Route index element={<Dashboard />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<EmptyState message="This section is coming soon." />} />
       </Route>
     </Routes>
