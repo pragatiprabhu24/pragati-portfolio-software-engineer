@@ -15,6 +15,7 @@ import { Dashboard } from '@/admin/pages/Dashboard';
 import { Profile } from '@/admin/pages/Profile';
 import { SocialLinks } from '@/admin/pages/SocialLinks';
 import { Experience } from '@/admin/pages/Experience';
+import { Education } from '@/admin/pages/Education';
 import { Projects } from '@/admin/pages/Projects';
 import { Skills } from '@/admin/pages/Skills';
 import { ProtectedRoute } from '@/admin/ProtectedRoute';
@@ -76,6 +77,7 @@ function Shell() {
         <Route path="profile" element={<Profile />} />
         <Route path="social-links" element={<SocialLinks />} />
         <Route path="experience" element={<Experience />} />
+        <Route path="education" element={<Education />} />
         <Route path="projects" element={<Projects />} />
         <Route path="skills" element={<Skills />} />
         <Route path="*" element={<EmptyState message="This section is coming soon." />} />
