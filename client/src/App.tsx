@@ -14,6 +14,7 @@ import { AdminLayout } from '@/admin/AdminLayout';
 import { Dashboard } from '@/admin/pages/Dashboard';
 import { Profile } from '@/admin/pages/Profile';
 import { SocialLinks } from '@/admin/pages/SocialLinks';
+import { Experience } from '@/admin/pages/Experience';
 import { ProtectedRoute } from '@/admin/ProtectedRoute';
 import { EmptyState } from '@/admin/components/EmptyState';
 import { useTheme } from '@/hooks/useTheme';
@@ -72,6 +73,7 @@ function Shell() {
         <Route index element={<Dashboard />} />
         <Route path="profile" element={<Profile />} />
         <Route path="social-links" element={<SocialLinks />} />
+        <Route path="experience" element={<Experience />} />
         <Route path="*" element={<EmptyState message="This section is coming soon." />} />
       </Route>
     </Routes>
