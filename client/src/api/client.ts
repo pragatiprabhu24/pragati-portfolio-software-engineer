@@ -19,7 +19,7 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
   // Only default Content-Type when the request actually has a body — GET
   // requests with no body shouldn't send it — and let a caller-supplied
   // header of the same name win.
-  if (init?.body && !('Content-Type' in headers)) {
+  if (init?.body && !(init.body instanceof FormData) && !('Content-Type' in headers)) {
     headers['Content-Type'] = 'application/json';
   }
 

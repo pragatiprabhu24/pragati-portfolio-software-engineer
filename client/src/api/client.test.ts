@@ -100,4 +100,17 @@ describe('apiFetch', () => {
       }),
     );
   });
+
+  it('does not set Content-Type for a FormData body, letting fetch set its own multipart boundary', async () => {
+    const formData = new FormData();
+    formData.append('file', new Blob(['x']), 'x.png');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, status: 201, text: async () => JSON.stringify({ url: '/uploads/x.png' }) } as Response),
+    );
+    await apiFetch('/api/admin/uploads', { method: 'POST', body: formData });
+    const [, init] = (fetch as unknown as { mock: { calls: unknown[][] } }).mock.calls[0] as [string, RequestInit];
+    const headers = init.headers as Record<string, string>;
+    expect(headers['Content-Type']).toBeUndefined();
+  });
 });
