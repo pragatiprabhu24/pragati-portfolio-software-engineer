@@ -8,6 +8,7 @@ import { fetchEducation } from './education';
 import { fetchSocialLinks } from './socialLinks';
 import { fetchSettings } from './settings';
 import { submitContactMessage } from './contact';
+import { fetchMessages, markMessageRead, deleteMessage } from './messages';
 
 describe('resource API modules', () => {
   afterEach(() => vi.restoreAllMocks());
@@ -68,5 +69,27 @@ describe('resource API modules', () => {
       method: 'POST',
       body: JSON.stringify(input),
     });
+  });
+});
+
+describe('messages API module', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('fetchMessages calls GET /api/admin/messages', async () => {
+    const spy = vi.spyOn(client, 'apiFetch').mockResolvedValue([]);
+    await fetchMessages();
+    expect(spy).toHaveBeenCalledWith('/api/admin/messages');
+  });
+
+  it('markMessageRead PATCHes /api/admin/messages/:id/read', async () => {
+    const spy = vi.spyOn(client, 'apiFetch').mockResolvedValue({});
+    await markMessageRead(7);
+    expect(spy).toHaveBeenCalledWith('/api/admin/messages/7/read', { method: 'PATCH' });
+  });
+
+  it('deleteMessage DELETEs /api/admin/messages/:id', async () => {
+    const spy = vi.spyOn(client, 'apiFetch').mockResolvedValue(undefined);
+    await deleteMessage(7);
+    expect(spy).toHaveBeenCalledWith('/api/admin/messages/7', { method: 'DELETE' });
   });
 });
