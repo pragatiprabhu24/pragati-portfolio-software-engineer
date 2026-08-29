@@ -18,6 +18,7 @@ import { Experience } from '@/admin/pages/Experience';
 import { Education } from '@/admin/pages/Education';
 import { Projects } from '@/admin/pages/Projects';
 import { Skills } from '@/admin/pages/Skills';
+import { Settings } from '@/admin/pages/Settings';
 import { ProtectedRoute } from '@/admin/ProtectedRoute';
 import { EmptyState } from '@/admin/components/EmptyState';
 import { useTheme } from '@/hooks/useTheme';
@@ -80,6 +81,7 @@ function Shell() {
         <Route path="education" element={<Education />} />
         <Route path="projects" element={<Projects />} />
         <Route path="skills" element={<Skills />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="*" element={<EmptyState message="This section is coming soon." />} />
       </Route>
     </Routes>
