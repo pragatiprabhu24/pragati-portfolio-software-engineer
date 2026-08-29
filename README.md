@@ -49,4 +49,4 @@ Frontend deploys to Vercel with its project root set to `client/` (`client/verce
 
 ## Status
 
-Frontend foundation, all public portfolio sections, and the admin dashboard's foundation (authentication, protected routes, layout shell, dashboard overview) are complete. The admin CRUD management pages (Profile, Social Links, Experience, Projects, Skills, Education, Settings, Messages) are a follow-up plan.
+The full site is complete: all public portfolio sections, and the entire admin CMS (authentication, dashboard, and CRUD management for Profile, Social Links, Experience, Projects, Skills, Education, Settings, and Messages).
