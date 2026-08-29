@@ -47,12 +47,15 @@ export function Projects() {
   const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
 
   function openCreate() {
+    createMutation.reset();
     setEditing(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   }
 
   function openEdit(row: Project) {
+    createMutation.reset();
+    updateMutation.reset();
     setEditing(row);
     setForm({
       name: row.name,

@@ -27,12 +27,15 @@ export function SocialLinks() {
   const [deleteTarget, setDeleteTarget] = useState<SocialLink | null>(null);
 
   function openCreate() {
+    createMutation.reset();
     setEditing(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   }
 
   function openEdit(link: SocialLink) {
+    createMutation.reset();
+    updateMutation.reset();
     setEditing(link);
     setForm({ platform: link.platform, url: link.url, sortOrder: link.sortOrder });
     setDialogOpen(true);

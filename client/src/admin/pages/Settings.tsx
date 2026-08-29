@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSettings, useUpdateSettings } from '@/api/settings';
 import { ImageUploadField } from '@/admin/components/ImageUploadField';
 import { ADMIN_INPUT_CLASS } from '@/admin/components/AdminField';
@@ -32,9 +32,11 @@ export function Settings() {
   const { data: settings, isLoading } = useSettings();
   const mutation = useUpdateSettings();
   const [form, setForm] = useState<FormState | null>(null);
+  const seededRef = useRef(false);
 
   useEffect(() => {
-    if (settings) {
+    if (settings && !seededRef.current) {
+      seededRef.current = true;
       setForm({
         heroHeadline: settings.heroHeadline,
         heroSubtext: settings.heroSubtext,
@@ -116,6 +118,7 @@ export function Settings() {
             />
             <input
               type="text"
+              aria-label="Accent color hex value"
               value={form.accentColor}
               onChange={(event) => setForm({ ...form, accentColor: event.target.value })}
               pattern="^#[0-9a-fA-F]{6}$"

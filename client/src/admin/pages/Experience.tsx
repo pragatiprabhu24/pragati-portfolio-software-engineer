@@ -46,12 +46,15 @@ export function Experience() {
   const [deleteTarget, setDeleteTarget] = useState<ExperienceRow | null>(null);
 
   function openCreate() {
+    createMutation.reset();
     setEditing(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   }
 
   function openEdit(row: ExperienceRow) {
+    createMutation.reset();
+    updateMutation.reset();
     setEditing(row);
     setForm({
       company: row.company,
@@ -75,7 +78,7 @@ export function Experience() {
       position: form.position,
       location: form.location,
       startDate: form.startDate,
-      endDate: form.isCurrent ? null : form.endDate,
+      endDate: form.isCurrent || !form.endDate.trim() ? null : form.endDate,
       description: form.description,
       technologies: form.technologies,
       highlights: form.highlights,

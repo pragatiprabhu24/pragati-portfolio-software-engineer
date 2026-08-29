@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useProfile, useUpdateProfile } from '@/api/profile';
 import { ImageUploadField } from '@/admin/components/ImageUploadField';
 import { ADMIN_INPUT_CLASS } from '@/admin/components/AdminField';
@@ -17,9 +17,11 @@ export function Profile() {
   const { data: profile, isLoading } = useProfile();
   const mutation = useUpdateProfile();
   const [form, setForm] = useState<FormState | null>(null);
+  const seededRef = useRef(false);
 
   useEffect(() => {
-    if (profile) {
+    if (profile && !seededRef.current) {
+      seededRef.current = true;
       setForm({
         name: profile.name,
         title: profile.title,

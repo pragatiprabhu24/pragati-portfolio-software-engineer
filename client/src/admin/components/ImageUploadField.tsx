@@ -1,4 +1,4 @@
-import { useRef, type ChangeEvent } from 'react';
+import { useId, useRef, type ChangeEvent } from 'react';
 import { useUploadImage } from '@/api/uploads';
 import { ApiError } from '@/api/client';
 
@@ -9,6 +9,7 @@ interface ImageUploadFieldProps {
 }
 
 export function ImageUploadField({ label, value, onChange }: ImageUploadFieldProps) {
+  const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const mutation = useUploadImage();
 
@@ -23,13 +24,14 @@ export function ImageUploadField({ label, value, onChange }: ImageUploadFieldPro
 
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-700">{label}</label>
+      <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-slate-700">{label}</label>
       <div className="flex items-center gap-4">
         {value && (
           <img src={value} alt="" className="h-16 w-16 rounded-lg border border-slate-200 object-cover" />
         )}
         <div className="flex-1 space-y-2">
           <input
+            id={inputId}
             type="text"
             value={value ?? ''}
             onChange={(event) => onChange(event.target.value || null)}

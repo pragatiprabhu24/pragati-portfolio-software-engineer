@@ -32,12 +32,15 @@ export function Skills() {
   const [deleteTarget, setDeleteTarget] = useState<Skill | null>(null);
 
   function openCreate() {
+    createMutation.reset();
     setEditing(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   }
 
   function openEdit(row: Skill) {
+    createMutation.reset();
+    updateMutation.reset();
     setEditing(row);
     setForm({ name: row.name, category: row.category, level: row.level, icon: row.icon, sortOrder: row.sortOrder });
     setDialogOpen(true);

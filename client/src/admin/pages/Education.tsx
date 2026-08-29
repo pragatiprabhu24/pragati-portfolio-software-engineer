@@ -39,12 +39,15 @@ export function Education() {
   const [deleteTarget, setDeleteTarget] = useState<EducationRow | null>(null);
 
   function openCreate() {
+    createMutation.reset();
     setEditing(null);
     setForm(EMPTY_FORM);
     setDialogOpen(true);
   }
 
   function openEdit(row: EducationRow) {
+    createMutation.reset();
+    updateMutation.reset();
     setEditing(row);
     setForm({
       institution: row.institution,
@@ -64,7 +67,7 @@ export function Education() {
       institution: form.institution,
       degree: form.degree,
       startDate: form.startDate,
-      endDate: form.isCurrent ? null : form.endDate,
+      endDate: form.isCurrent || !form.endDate.trim() ? null : form.endDate,
       description: form.description,
       sortOrder: form.sortOrder,
     };
