@@ -1,8 +1,11 @@
 import { Router } from 'express';
 import multer from 'multer';
 import crypto from 'node:crypto';
+import { eq } from 'drizzle-orm';
 import { requireAuth } from '../middleware/requireAuth.js';
 import { AppError } from '../utils/AppError.js';
+import type { Database } from '../db/client.js';
+import { uploads } from '../db/schema.js';
 
 // SVG is deliberately excluded: unlike raster formats, an SVG file can embed
 // a <script> that executes when the file is opened directly (e.g. via
@@ -18,21 +21,12 @@ const MIME_TO_EXTENSION: Record<string, string> = {
 
 const ALLOWED_MIME_TYPES = new Set(Object.keys(MIME_TO_EXTENSION));
 
-function buildUpload(uploadDir: string) {
-  const storage = multer.diskStorage({
-    destination: uploadDir,
-    filename: (_req, file, cb) => {
-      // The saved extension is derived solely from the already-validated
-      // mimetype, never from the attacker-controlled `originalname` — this
-      // is what prevents a request declaring `Content-Type: image/png` with
-      // a `.html`-suffixed filename from being saved (and served back) as HTML.
-      const ext = MIME_TO_EXTENSION[file.mimetype] ?? '';
-      cb(null, `${crypto.randomUUID()}${ext}`);
-    },
-  });
-
+// Files are buffered in memory and written to the database (see the
+// `uploads` table in schema.ts for why not disk). The 5MB limit below bounds
+// the buffer size.
+function buildUpload() {
   return multer({
-    storage,
+    storage: multer.memoryStorage(),
     limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter: (_req, file, cb) => {
       if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
@@ -44,9 +38,9 @@ function buildUpload(uploadDir: string) {
   });
 }
 
-export function createUploadsRouter(uploadDir: string) {
+export function createUploadsRouter(db: Database) {
   const router = Router();
-  const upload = buildUpload(uploadDir);
+  const upload = buildUpload();
 
   router.post('/', requireAuth, (req, res, next) => {
     upload.single('file')(req, res, (err) => {
@@ -58,8 +52,44 @@ export function createUploadsRouter(uploadDir: string) {
         next(new AppError(400, 'No file provided'));
         return;
       }
-      res.status(201).json({ url: `/uploads/${req.file.filename}` });
+      const file = req.file;
+      // The saved extension is derived solely from the already-validated
+      // mimetype, never from the attacker-controlled `originalname` — this
+      // is what prevents a request declaring `Content-Type: image/png` with
+      // a `.html`-suffixed filename from being saved (and served back) as HTML.
+      const ext = MIME_TO_EXTENSION[file.mimetype] ?? '';
+      const filename = `${crypto.randomUUID()}${ext}`;
+      db.insert(uploads)
+        .values({ filename, mimeType: file.mimetype, data: file.buffer.toString('base64') })
+        .then(() => res.status(201).json({ url: `/uploads/${filename}` }))
+        .catch(next);
     });
+  });
+
+  return router;
+}
+
+// Public, unauthenticated: serves uploaded images at /uploads/<filename>.
+export function createServeUploadsRouter(db: Database) {
+  const router = Router();
+
+  router.get('/:filename', async (req, res, next) => {
+    try {
+      const [row] = await db.select().from(uploads).where(eq(uploads.filename, req.params.filename)).limit(1);
+      if (!row) {
+        next(new AppError(404, 'Not found'));
+        return;
+      }
+      res.setHeader('Content-Type', row.mimeType);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Disposition', 'inline');
+      // Filenames are random UUIDs and never reused, so the bytes behind a
+      // URL can never change — safe to cache forever.
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.send(Buffer.from(row.data, 'base64'));
+    } catch (err) {
+      next(err);
+    }
   });
 
   return router;

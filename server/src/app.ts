@@ -1,11 +1,11 @@
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import path from 'node:path';
 import { AppError } from './utils/AppError.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { createApiRouter } from './routes/index.js';
 import { env } from './config/env.js';
+import { createServeUploadsRouter } from './routes/uploads.routes.js';
 import type { Database } from './db/client.js';
 
 export function createApp(db: Database) {
@@ -26,15 +26,7 @@ export function createApp(db: Database) {
   app.use(cors({ origin: allowedOrigins, credentials: true }));
   app.use(express.json());
   app.use(cookieParser());
-  app.use(
-    '/uploads',
-    express.static(path.resolve(env.UPLOAD_DIR), {
-      setHeaders: (res) => {
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-        res.setHeader('Content-Disposition', 'inline');
-      },
-    }),
-  );
+  app.use('/uploads', createServeUploadsRouter(db));
 
   app.use('/api', createApiRouter(db));
 

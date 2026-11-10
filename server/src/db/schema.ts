@@ -112,3 +112,15 @@ export const contactMessages = sqliteTable('contact_messages', {
   isRead: integer('is_read', { mode: 'boolean' }).notNull().default(false),
   createdAt: text('created_at').notNull().default(isoNow),
 });
+
+// Uploaded images live in the database (base64 in a TEXT column) rather than
+// on local disk: free hosts like Render wipe the filesystem on every restart
+// and redeploy, so disk-stored uploads would silently vanish. Files are
+// capped at 5MB by the upload route, which keeps rows comfortably small.
+export const uploads = sqliteTable('uploads', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  filename: text('filename').notNull().unique(),
+  mimeType: text('mime_type').notNull(),
+  data: text('data').notNull(),
+  createdAt: text('created_at').notNull().default(isoNow),
+});

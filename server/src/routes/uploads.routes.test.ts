@@ -1,8 +1,5 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import request from 'supertest';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { pushSchema } from '../db/push.js';
 import { createApp } from '../app.js';
 import { signAdminToken } from '../utils/jwt.js';
@@ -11,18 +8,11 @@ import type { Database } from '../db/client.js';
 describe('uploads route', () => {
   let app: ReturnType<typeof createApp>;
   let token: string;
-  let tmpDir: string;
 
   beforeAll(async () => {
-    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'uploads-test-'));
-    process.env.UPLOAD_DIR = tmpDir;
     const { db } = await pushSchema(':memory:');
     app = createApp(db as unknown as Database);
     token = signAdminToken({ sub: 1, email: 'admin@example.com' });
-  });
-
-  afterAll(() => {
-    fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
   it('rejects an unauthenticated upload', async () => {
@@ -45,6 +35,21 @@ describe('uploads route', () => {
       .attach('file', Buffer.from('fake-image-bytes'), 'test.png');
     const served = await request(app).get(upload.body.url);
     expect(served.headers['x-content-type-options']).toBe('nosniff');
+  });
+
+  it('serves the stored bytes back with the validated content type', async () => {
+    const bytes = Buffer.from('fake-image-bytes');
+    const upload = await request(app)
+      .post('/api/admin/uploads')
+      .set('Cookie', [`admin_token=${token}`])
+      .attach('file', bytes, 'test.png');
+    const served = await request(app).get(upload.body.url).expect(200);
+    expect(served.headers['content-type']).toBe('image/png');
+    expect(Buffer.compare(served.body as Buffer, bytes)).toBe(0);
+  });
+
+  it('returns 404 for an unknown upload', async () => {
+    await request(app).get('/uploads/does-not-exist.png').expect(404);
   });
 
   it('rejects a non-image file', async () => {

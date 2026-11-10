@@ -1,8 +1,8 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:4000';
-
-if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
-  console.error('VITE_API_URL is not set — falling back to http://localhost:4000, which will not work in production.');
-}
+// In production the API is same-origin: Vercel rewrites /api/* and /uploads/*
+// to the backend (see vercel.json). That keeps the admin auth cookie
+// first-party — a cross-site API origin would need SameSite=None cookies,
+// which Safari and Firefox block as third-party.
+const API_BASE_URL = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000');
 
 export class ApiError extends Error {
   status: number;

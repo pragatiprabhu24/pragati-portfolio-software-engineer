@@ -178,7 +178,7 @@ export async function seed(db: Database) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { createDb } = await import('./client.js');
-  const db = createDb(env.DATABASE_URL);
+  const db = createDb(env.DATABASE_URL, env.DATABASE_AUTH_TOKEN);
   await seed(db);
   console.log('Seed complete.');
 }

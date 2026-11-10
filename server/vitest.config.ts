@@ -12,7 +12,6 @@ export default defineConfig({
       ADMIN_EMAIL: 'admin@example.com',
       ADMIN_PASSWORD: 'a-strong-password',
       CORS_ORIGIN: 'http://localhost:5173',
-      UPLOAD_DIR: './uploads',
     },
   },
 });

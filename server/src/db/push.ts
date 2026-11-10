@@ -4,8 +4,8 @@ import { getTableConfig } from 'drizzle-orm/sqlite-core';
 import { drizzle } from 'drizzle-orm/libsql';
 import { pathToFileURL } from 'node:url';
 
-export async function pushSchema(url: string) {
-  const client = createClient({ url });
+export async function pushSchema(url: string, authToken?: string) {
+  const client = createClient({ url, authToken });
   const db = drizzle(client, { schema });
 
   for (const table of Object.values(schema)) {
@@ -27,6 +27,6 @@ export async function pushSchema(url: string) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { env } = await import('../config/env.js');
-  await pushSchema(env.DATABASE_URL);
+  await pushSchema(env.DATABASE_URL, env.DATABASE_AUTH_TOKEN);
   console.log('Schema pushed to', env.DATABASE_URL);
 }

@@ -37,10 +37,8 @@ Admin (requires `admin_token` cookie from `POST /api/admin/login`): every method
 
 ### Uploads
 
-`POST /api/admin/uploads` accepts PNG, JPEG, or WebP images (SVG is rejected — it can embed executable script content) and stores them under `UPLOAD_DIR`, served publicly at `/uploads/<filename>`. The saved file's extension is derived from the validated `Content-Type`/mimetype only, never from the client-supplied original filename, so a mismatched filename (e.g. declaring `image/png` while naming the file `payload.html`) cannot result in a file being saved or served with an unexpected extension. Responses from `/uploads/*` include `X-Content-Type-Options: nosniff` and `Content-Disposition: inline`.
+`POST /api/admin/uploads` accepts PNG, JPEG, or WebP images (SVG is rejected — it can embed executable script content) and stores them in the database's `uploads` table, served publicly at `/uploads/<filename>`. The saved file's extension is derived from the validated `Content-Type`/mimetype only, never from the client-supplied original filename, so a mismatched filename (e.g. declaring `image/png` while naming the file `payload.html`) cannot result in a file being saved or served with an unexpected extension. Responses from `/uploads/*` include `X-Content-Type-Options: nosniff` and `Content-Disposition: inline`.
 
 ## Production deployment
 
-SQLite/libSQL local files don't survive most serverless deploys. Two supported paths:
-1. **Long-running host** (Render, Railway, Fly.io) — mount a persistent volume for `server/data` and `server/uploads`, or
-2. **Serverless** (Vercel functions) — point `DATABASE_URL` at a hosted libSQL/Turso database and swap `UPLOAD_DIR` handling for an object store (S3, Vercel Blob) — the upload route's storage strategy is isolated in `uploads.routes.ts` for exactly this swap.
+The server creates its tables and seeds initial content on every boot (both idempotent), so a fresh database needs no manual setup. For a hosted Turso database set `DATABASE_URL=libsql://…` and `DATABASE_AUTH_TOKEN`. Uploads are stored in the database rather than on disk, so hosts with ephemeral filesystems (Render free plan) are fine. See the root `README.md` and `render.yaml` for the free Render + Vercel + Turso setup.

@@ -8,6 +8,11 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(__dirname, 'src') },
   },
+  // Uploaded images are stored as root-relative /uploads/<file> URLs, which
+  // production serves via a Vercel rewrite; mirror that in dev.
+  server: {
+    proxy: { '/uploads': 'http://localhost:4000' },
+  },
   test: {
     environment: 'jsdom',
     globals: true,

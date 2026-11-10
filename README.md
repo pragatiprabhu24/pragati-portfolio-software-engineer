@@ -43,9 +43,13 @@ npm run dev
 
 Full API reference, scripts, and production-deployment notes are in `server/README.md`.
 
-## Deployment
+## Deployment (free tier)
 
-Frontend deploys to Vercel with its project root set to `client/` (`client/vercel.json` handles SPA routing). Backend deployment options are documented in `server/README.md`.
+- **Database — Turso** (hosted libSQL): `turso db create portfolio`, then grab `turso db show portfolio --url` and `turso db tokens create portfolio`.
+- **Backend — Render**: New → Blueprint → this repo. `render.yaml` defines the service (`pragati-portfolio-api`, root `server/`); fill in `DATABASE_URL` (the `libsql://…` URL), `DATABASE_AUTH_TOKEN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`. Tables are created and seeded automatically on boot.
+- **Frontend — Vercel**: import this repo with root directory `client/`. No env vars needed: `client/vercel.json` rewrites `/api/*` and `/uploads/*` to the Render service, so the API is same-origin and the admin cookie stays first-party. If the Render URL differs from `pragati-portfolio-api.onrender.com`, update it there.
+
+Render's free plan sleeps after 15 minutes idle (first request then takes ~30–50s). Uploaded images are stored in the database, so they survive Render's ephemeral disk.
 
 ## Status
 
