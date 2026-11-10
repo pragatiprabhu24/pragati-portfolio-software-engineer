@@ -103,7 +103,7 @@ export function Projects() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">Projects</h1>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Projects</h1>
         <button
           type="button"
           onClick={openCreate}
@@ -130,12 +130,12 @@ export function Projects() {
       </div>
 
       <AdminDialog open={dialogOpen} onClose={() => setDialogOpen(false)} titleId="project-dialog-title">
-        <h2 id="project-dialog-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="project-dialog-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           {editing ? 'Edit project' : 'Add project'}
         </h2>
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label htmlFor="proj-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="proj-name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Name
             </label>
             <input
@@ -145,10 +145,10 @@ export function Projects() {
               onChange={(event) => setForm({ ...form, name: event.target.value })}
               className={ADMIN_INPUT_CLASS}
             />
-            {editing && <p className="mt-1 text-xs text-slate-400">Slug: {editing.slug} (auto-generated from name)</p>}
+            {editing && <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">Slug: {editing.slug} (auto-generated from name)</p>}
           </div>
           <div>
-            <label htmlFor="proj-description" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="proj-description" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Short description
             </label>
             <textarea
@@ -161,7 +161,7 @@ export function Projects() {
             />
           </div>
           <div>
-            <label htmlFor="proj-detailed" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="proj-detailed" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Detailed description
             </label>
             <textarea
@@ -180,7 +180,7 @@ export function Projects() {
             placeholder="Add a technology…"
           />
           <div>
-            <label htmlFor="proj-category" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="proj-category" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Category
             </label>
             <input
@@ -204,7 +204,7 @@ export function Projects() {
           />
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="proj-github" className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label htmlFor="proj-github" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 GitHub URL
               </label>
               <input
@@ -217,7 +217,7 @@ export function Projects() {
               />
             </div>
             <div>
-              <label htmlFor="proj-live" className="mb-1.5 block text-sm font-medium text-slate-700">
+              <label htmlFor="proj-live" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
                 Live URL
               </label>
               <input
@@ -230,17 +230,17 @@ export function Projects() {
               />
             </div>
           </div>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
             <input
               type="checkbox"
               checked={form.featured}
               onChange={(event) => setForm({ ...form, featured: event.target.checked })}
-              className="rounded border-slate-300"
+              className="rounded border-slate-300 dark:border-slate-600 dark:bg-slate-900"
             />
             Featured
           </label>
           <div>
-            <label htmlFor="proj-order" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="proj-order" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Sort order
             </label>
             <input
@@ -255,7 +255,7 @@ export function Projects() {
             <button
               type="button"
               onClick={() => setDialogOpen(false)}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
             >
               Cancel
             </button>
@@ -268,7 +268,7 @@ export function Projects() {
             </button>
           </div>
           {mutation.isError && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
               {mutation.error instanceof ApiError ? mutation.error.message : 'Failed to save. Please try again.'}
             </p>
           )}

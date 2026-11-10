@@ -58,15 +58,15 @@ export function Settings() {
   }
 
   if (isLoading || !form) {
-    return <p className="text-sm text-slate-500">Loading…</p>;
+    return <p className="text-sm text-slate-500 dark:text-slate-400">Loading…</p>;
   }
 
   return (
     <div>
-      <h1 className="text-xl font-semibold text-slate-900">Settings</h1>
+      <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Settings</h1>
       <form onSubmit={handleSubmit} className="mt-6 max-w-2xl space-y-5">
         <div>
-          <label htmlFor="settings-headline" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="settings-headline" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Hero headline
           </label>
           <input
@@ -78,7 +78,7 @@ export function Settings() {
           />
         </div>
         <div>
-          <label htmlFor="settings-subtext" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="settings-subtext" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Hero subtext
           </label>
           <textarea
@@ -91,7 +91,7 @@ export function Settings() {
           />
         </div>
         <div>
-          <label htmlFor="settings-theme-mode" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="settings-theme-mode" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Default theme mode
           </label>
           <select
@@ -105,7 +105,7 @@ export function Settings() {
           </select>
         </div>
         <div>
-          <label htmlFor="settings-accent" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="settings-accent" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Accent color
           </label>
           <div className="flex items-center gap-3">
@@ -114,7 +114,7 @@ export function Settings() {
               type="color"
               value={form.accentColor}
               onChange={(event) => setForm({ ...form, accentColor: event.target.value })}
-              className="h-10 w-14 cursor-pointer rounded border border-slate-300"
+              className="h-10 w-14 cursor-pointer rounded border border-slate-300 dark:border-slate-600"
             />
             <input
               type="text"
@@ -125,14 +125,14 @@ export function Settings() {
               className={ADMIN_INPUT_CLASS}
             />
           </div>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
             Must have enough contrast against the selected theme's background — the save will fail with an
             explanation if it doesn't.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="settings-font-heading" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="settings-font-heading" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Heading font
             </label>
             <select
@@ -149,7 +149,7 @@ export function Settings() {
             </select>
           </div>
           <div>
-            <label htmlFor="settings-font-body" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="settings-font-body" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Body font
             </label>
             <select
@@ -167,7 +167,7 @@ export function Settings() {
           </div>
         </div>
         <div>
-          <label htmlFor="settings-seo-title" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="settings-seo-title" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             SEO title
           </label>
           <input
@@ -179,7 +179,7 @@ export function Settings() {
           />
         </div>
         <div>
-          <label htmlFor="settings-seo-description" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="settings-seo-description" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             SEO description
           </label>
           <textarea
@@ -204,12 +204,12 @@ export function Settings() {
           {mutation.isPending ? 'Saving…' : 'Save changes'}
         </button>
         {mutation.isSuccess && (
-          <p role="status" className="text-sm text-green-600">
+          <p role="status" className="text-sm text-green-600 dark:text-green-400">
             Saved.
           </p>
         )}
         {mutation.isError && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
             {mutation.error instanceof ApiError ? mutation.error.message : 'Failed to save. Please try again.'}
           </p>
         )}

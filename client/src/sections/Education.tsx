@@ -1,35 +1,43 @@
-import { Container } from '@/components/Container';
-import { SectionHeading } from '@/components/SectionHeading';
-import { Reveal } from '@/components/Reveal';
 import { useEducation } from '@/api/education';
-
-function formatRange(start: string, end: string | null): string {
-  if (!start && !end) return '';
-  return `${start || '—'} – ${end || 'Present'}`;
-}
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { EducationBackground } from '@/components/education-journey/EducationBackground';
+import { EducationHeading } from '@/components/education-journey/EducationHeading';
+import { EducationTimeline } from '@/components/education-journey/EducationTimeline';
+import { MobileEducationList } from '@/components/education-journey/MobileEducationList';
+import { LearningTransition } from '@/components/education-journey/LearningTransition';
+import { SkillsConnection } from '@/components/education-journey/SkillsConnection';
+import { JourneyContinues } from '@/components/education-journey/JourneyContinues';
 
 export function Education() {
   const { data: education = [] } = useEducation();
+  const reducedMotion = useReducedMotion();
+
+  if (education.length === 0) return null;
 
   return (
-    <section id="education" className="py-32">
-      <Container size="narrow">
-        <Reveal>
-          <SectionHeading eyebrow="Education" title="Foundation." />
-        </Reveal>
-        <div className="mt-12 space-y-8">
-          {education.map((entry) => (
-            <Reveal key={entry.id}>
-              <p className="font-heading text-xl font-semibold text-fg">{entry.degree}</p>
-              <p className="mt-1 text-fg-muted">{entry.institution}</p>
-              {(entry.startDate || entry.endDate) && (
-                <p className="mt-1 text-sm text-fg-muted">{formatRange(entry.startDate, entry.endDate)}</p>
-              )}
-              {entry.description && <p className="mt-3 text-sm text-fg-muted">{entry.description}</p>}
-            </Reveal>
-          ))}
-        </div>
-      </Container>
+    <section id="education" className="relative overflow-hidden py-32">
+      <EducationBackground reducedMotion={reducedMotion} />
+
+      <div className="mb-20">
+        <EducationHeading />
+      </div>
+
+      <div className="px-6">
+        <EducationTimeline education={education} reducedMotion={reducedMotion} />
+        <MobileEducationList education={education} reducedMotion={reducedMotion} />
+      </div>
+
+      <div className="mt-28">
+        <LearningTransition />
+      </div>
+
+      <div className="mt-24">
+        <SkillsConnection />
+      </div>
+
+      <div className="mt-24">
+        <JourneyContinues />
+      </div>
     </section>
   );
 }

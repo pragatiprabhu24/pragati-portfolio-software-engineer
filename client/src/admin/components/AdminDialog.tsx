@@ -67,7 +67,7 @@ export function AdminDialog({ open, onClose, titleId, children }: AdminDialogPro
     <div
       data-testid="admin-dialog-backdrop"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 dark:bg-slate-950/70"
     >
       <div
         ref={panelRef}
@@ -77,7 +77,7 @@ export function AdminDialog({ open, onClose, titleId, children }: AdminDialogPro
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
         onKeyDownCapture={handleKeyDownCapture}
-        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl"
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-700 dark:bg-slate-800"
       >
         {children}
       </div>

@@ -28,7 +28,7 @@ export function AdminTable<T>({
   emptyMessage = 'Nothing here yet.',
 }: AdminTableProps<T>) {
   if (isLoading) {
-    return <p className="py-8 text-center text-sm text-slate-500">Loading…</p>;
+    return <p className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">Loading…</p>;
   }
 
   if (rows.length === 0) {
@@ -36,17 +36,17 @@ export function AdminTable<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-slate-200 bg-slate-50">
+        <thead className="border-b border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
           <tr>
             {columns.map((column) => (
-              <th key={column.key} scope="col" className="px-4 py-3 font-medium text-slate-600">
+              <th key={column.key} scope="col" className="px-4 py-3 font-medium text-slate-600 dark:text-slate-400">
                 {column.header}
               </th>
             ))}
             {(onEdit || onDelete) && (
-              <th scope="col" className="px-4 py-3 text-right font-medium text-slate-600">
+              <th scope="col" className="px-4 py-3 text-right font-medium text-slate-600 dark:text-slate-400">
                 Actions
               </th>
             )}
@@ -54,9 +54,9 @@ export function AdminTable<T>({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={getRowId(row)} className="border-b border-slate-100 last:border-0">
+            <tr key={getRowId(row)} className="border-b border-slate-100 last:border-0 dark:border-slate-700">
               {columns.map((column) => (
-                <td key={column.key} className="px-4 py-3 text-slate-800">
+                <td key={column.key} className="px-4 py-3 text-slate-800 dark:text-slate-200">
                   {column.render ? column.render(row) : String(row[column.key] ?? '')}
                 </td>
               ))}
@@ -67,7 +67,7 @@ export function AdminTable<T>({
                       <button
                         onClick={() => onEdit(row)}
                         aria-label="Edit"
-                        className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                        className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-100"
                       >
                         <Pencil size={16} />
                       </button>
@@ -76,7 +76,7 @@ export function AdminTable<T>({
                       <button
                         onClick={() => onDelete(row)}
                         aria-label="Delete"
-                        className="rounded p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                        className="rounded p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600 dark:text-slate-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                       >
                         <Trash2 size={16} />
                       </button>

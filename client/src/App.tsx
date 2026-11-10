@@ -6,6 +6,7 @@ import { Cursor } from '@/components/Cursor';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { LoadingScreen } from '@/components/LoadingScreen';
+import { SystemStatusRail } from '@/components/system-status/SystemStatusRail';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Home } from '@/pages/Home';
 import { ProjectDetail } from '@/pages/ProjectDetail';
@@ -21,6 +22,7 @@ import { Skills } from '@/admin/pages/Skills';
 import { Settings } from '@/admin/pages/Settings';
 import { Messages } from '@/admin/pages/Messages';
 import { ProtectedRoute } from '@/admin/ProtectedRoute';
+import { AdminThemeProvider } from '@/admin/AdminThemeProvider';
 import { EmptyState } from '@/admin/components/EmptyState';
 import { useTheme } from '@/hooks/useTheme';
 import { useDocumentHead } from '@/hooks/useDocumentHead';
@@ -37,6 +39,14 @@ const queryClient = new QueryClient({
   },
 });
 
+function AdminShell() {
+  return (
+    <AdminThemeProvider>
+      <Outlet />
+    </AdminThemeProvider>
+  );
+}
+
 function PublicShell() {
   const [loaded, setLoaded] = useState(false);
   useDocumentHead();
@@ -47,6 +57,7 @@ function PublicShell() {
       {!loaded && <LoadingScreen onComplete={handleLoadingComplete} />}
       <Cursor />
       <Navbar />
+      <SystemStatusRail />
       <Outlet />
       <Footer />
     </div>
@@ -66,25 +77,27 @@ function Shell() {
             leaving unmatched routes unhandled. A real 404 page is a follow-up. */}
         <Route path="*" element={<Home />} />
       </Route>
-      <Route path="/admin/login" element={<AdminLogin />} />
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute>
-            <AdminLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<Dashboard />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="social-links" element={<SocialLinks />} />
-        <Route path="experience" element={<Experience />} />
-        <Route path="education" element={<Education />} />
-        <Route path="projects" element={<Projects />} />
-        <Route path="skills" element={<Skills />} />
-        <Route path="settings" element={<Settings />} />
-        <Route path="messages" element={<Messages />} />
-        <Route path="*" element={<EmptyState message="This section is coming soon." />} />
+      <Route element={<AdminShell />}>
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="social-links" element={<SocialLinks />} />
+          <Route path="experience" element={<Experience />} />
+          <Route path="education" element={<Education />} />
+          <Route path="projects" element={<Projects />} />
+          <Route path="skills" element={<Skills />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="messages" element={<Messages />} />
+          <Route path="*" element={<EmptyState message="This section is coming soon." />} />
+        </Route>
       </Route>
     </Routes>
   );

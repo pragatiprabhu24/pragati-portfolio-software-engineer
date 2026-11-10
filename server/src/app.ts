@@ -18,7 +18,12 @@ export function createApp(db: Database) {
     app.set('trust proxy', 1);
   }
 
-  app.use(cors({ origin: env.CORS_ORIGIN, credentials: true }));
+  // CORS_ORIGIN accepts a comma-separated list so local dev survives Vite's
+  // port drift (it picks 5174, 5175, ... whenever 5173 is already taken by
+  // another project on the machine) without needing a .env edit + restart
+  // every time — this bit twice in one session before being hardened.
+  const allowedOrigins = env.CORS_ORIGIN.split(',').map((origin) => origin.trim());
+  app.use(cors({ origin: allowedOrigins, credentials: true }));
   app.use(express.json());
   app.use(cookieParser());
   app.use(

@@ -60,7 +60,7 @@ export function SocialLinks() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">Social Links</h1>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Social Links</h1>
         <button
           type="button"
           onClick={openCreate}
@@ -87,12 +87,12 @@ export function SocialLinks() {
       </div>
 
       <AdminDialog open={dialogOpen} onClose={() => setDialogOpen(false)} titleId="social-link-dialog-title">
-        <h2 id="social-link-dialog-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="social-link-dialog-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           {editing ? 'Edit social link' : 'Add social link'}
         </h2>
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label htmlFor="link-platform" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="link-platform" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Platform
             </label>
             <input
@@ -112,7 +112,7 @@ export function SocialLinks() {
             </datalist>
           </div>
           <div>
-            <label htmlFor="link-url" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="link-url" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               URL
             </label>
             <input
@@ -126,7 +126,7 @@ export function SocialLinks() {
             />
           </div>
           <div>
-            <label htmlFor="link-order" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="link-order" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Sort order
             </label>
             <input
@@ -141,7 +141,7 @@ export function SocialLinks() {
             <button
               type="button"
               onClick={() => setDialogOpen(false)}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
             >
               Cancel
             </button>
@@ -154,7 +154,7 @@ export function SocialLinks() {
             </button>
           </div>
           {mutation.isError && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
               {mutation.error instanceof ApiError ? mutation.error.message : 'Failed to save. Please try again.'}
             </p>
           )}

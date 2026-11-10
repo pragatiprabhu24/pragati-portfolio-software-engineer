@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
@@ -19,6 +20,18 @@ export default {
       fontFamily: {
         heading: 'var(--font-heading)',
         body: 'var(--font-body)',
+      },
+      keyframes: {
+        'orbit-spin': { to: { transform: 'rotate(360deg)' } },
+        'orbit-spin-reverse': { to: { transform: 'rotate(-360deg)' } },
+        marquee: { to: { transform: 'translateX(-50%)' } },
+      },
+      animation: {
+        // Durations are overridden per-instance via inline style — see
+        // OrbitRing/TechnologyNode, which need a different speed per ring.
+        'orbit-spin': 'orbit-spin 30s linear infinite',
+        'orbit-spin-reverse': 'orbit-spin-reverse 30s linear infinite',
+        marquee: 'marquee 30s linear infinite',
       },
     },
   },

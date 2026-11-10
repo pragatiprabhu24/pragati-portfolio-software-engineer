@@ -28,11 +28,11 @@ export function ImageGalleryField({ label, value, onChange }: ImageGalleryFieldP
 
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-slate-700">{label}</label>
+      <label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">{label}</label>
       <div className="flex flex-wrap gap-3">
         {value.map((url) => (
           <div key={url} className="relative">
-            <img src={url} alt="" className="h-20 w-20 rounded-lg border border-slate-200 object-cover" />
+            <img src={url} alt="" className="h-20 w-20 rounded-lg border border-slate-200 object-cover dark:border-slate-700" />
             <button
               type="button"
               onClick={() => removeImage(url)}
@@ -47,7 +47,7 @@ export function ImageGalleryField({ label, value, onChange }: ImageGalleryFieldP
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={mutation.isPending}
-          className="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-50"
+          className="flex h-20 w-20 items-center justify-center rounded-lg border border-dashed border-slate-300 text-xs font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:text-slate-400 dark:hover:bg-slate-700"
         >
           {mutation.isPending ? '…' : '+ Add'}
         </button>
@@ -60,7 +60,7 @@ export function ImageGalleryField({ label, value, onChange }: ImageGalleryFieldP
         className="sr-only"
       />
       {mutation.isError && (
-        <p role="alert" className="mt-1 text-xs text-red-600">
+        <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
           {mutation.error instanceof ApiError ? mutation.error.message : 'Upload failed. Please try again.'}
         </p>
       )}

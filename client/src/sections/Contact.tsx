@@ -1,166 +1,129 @@
-import { useState, type FormEvent, type ChangeEvent } from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, Github, Linkedin } from 'lucide-react';
 import { Container } from '@/components/Container';
-import { SectionHeading } from '@/components/SectionHeading';
-import { Reveal } from '@/components/Reveal';
-import { Button } from '@/components/Button';
-import { useSubmitContactMessage } from '@/api/contact';
-import { validateContactForm } from './contactValidation';
-import { ApiError } from '@/api/client';
+import { useProfile } from '@/api/profile';
+import { useSocialLinks } from '@/api/socialLinks';
+import { ContactBackground } from '@/components/contact/ContactBackground';
+import { StatusBadge } from '@/components/contact/StatusBadge';
+import { DeveloperImagePanel } from '@/components/contact/DeveloperImagePanel';
+import { ContactInfoItem } from '@/components/contact/ContactInfoItem';
+import { ContactForm } from '@/components/contact/ContactForm';
+import type { SocialLink } from '@/types';
 
-interface FormState {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-  website: string;
+// No CMS field exists for phone (the original data model never included one —
+// this is a single static value the site owner gave directly, not admin-editable).
+const PHONE_DISPLAY = '+91 93731 46276';
+const PHONE_HREF = 'tel:+919373146276';
+const LOCATION = 'Maharashtra, India';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+function findSocialUrl(links: SocialLink[], platform: string): string | null {
+  return links.find((link) => link.platform === platform)?.url ?? null;
 }
 
-const INITIAL_STATE: FormState = { name: '', email: '', subject: '', message: '', website: '' };
-
 export function Contact() {
-  const [form, setForm] = useState<FormState>(INITIAL_STATE);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
-  const mutation = useSubmitContactMessage();
+  const { data: profile } = useProfile();
+  const { data: socialLinks = [] } = useSocialLinks();
 
-  function handleChange(field: keyof FormState) {
-    return (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setForm((prev) => ({ ...prev, [field]: event.target.value }));
-      setErrors((prev) => ({ ...prev, [field]: undefined }));
-    };
-  }
-
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    const validationErrors = validateContactForm(form);
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
-
-    mutation.mutate(form, {
-      onSuccess: () => setForm(INITIAL_STATE),
-    });
-  }
+  const name = profile?.name ?? 'Pragati Prabhu';
+  const title = profile?.title ?? 'Full Stack Developer';
+  const emailUrl = findSocialUrl(socialLinks, 'email');
+  const githubUrl = findSocialUrl(socialLinks, 'github');
+  const linkedinUrl = findSocialUrl(socialLinks, 'linkedin');
 
   return (
-    <section id="contact" className="py-32">
-      <Container size="narrow">
-        <Reveal>
-          <SectionHeading eyebrow="Contact" title="Let's build something meaningful." />
-        </Reveal>
-        <Reveal y={24} className="mt-12">
-          <form onSubmit={handleSubmit} noValidate className="space-y-6">
-            {/* Honeypot: hidden from real users, left blank by them; bots that autofill every field get caught server-side.
-                Not aria-hidden (that combined with tabIndex={-1} trips the aria-hidden-focus a11y rule for a still-focusable
-                element) and not disabled (a disabled field's value never submits, which would defeat the honeypot). */}
-            <label htmlFor="contact-website" className="sr-only">
-              Leave this field blank
-            </label>
-            <input
-              id="contact-website"
-              type="text"
-              name="website"
-              value={form.website}
-              onChange={handleChange('website')}
-              tabIndex={-1}
-              autoComplete="off"
-              className="absolute -left-[9999px]"
-            />
+    <section id="contact" className="relative overflow-hidden py-28 md:py-36">
+      <ContactBackground />
 
-            <div>
-              <label htmlFor="contact-name" className="mb-2 block text-sm text-fg-muted">
-                Name
-              </label>
-              <input
-                id="contact-name"
-                value={form.name}
-                onChange={handleChange('name')}
-                className="w-full rounded-lg border border-border bg-bg-surface px-4 py-3 text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'contact-name-error' : undefined}
-              />
-              {errors.name && (
-                <p id="contact-name-error" className="mt-1 text-sm text-red-400">
-                  {errors.name}
-                </p>
+      <Container>
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.5 }}
+          >
+            <StatusBadge />
+          </motion.div>
+
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+            className="mt-6 font-heading text-4xl font-semibold uppercase leading-[1.05] tracking-tight text-fg sm:text-5xl md:text-6xl"
+          >
+            Let&apos;s create
+            <br />
+            <span className="text-accent">something great.</span>
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mx-auto mt-6 max-w-xl text-fg-muted"
+          >
+            Have an idea, a project, or an opportunity?
+            <br className="hidden sm:block" />
+            Let&apos;s turn it into something meaningful.
+          </motion.p>
+        </div>
+
+        <div className="mt-20 grid grid-cols-1 gap-y-16 gap-x-16 lg:grid-cols-[45%_55%]">
+          <div className="order-1 lg:col-start-1 lg:row-start-1">
+            <DeveloperImagePanel name={name} title={title} imageUrl={profile?.profileImageUrl ?? null} />
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="order-2 mx-auto w-full max-w-md lg:col-start-1 lg:row-start-2 lg:mx-0"
+          >
+            <h3 className="font-heading text-2xl font-semibold tracking-tight text-fg">{name}</h3>
+            <p className="text-fg-muted">{title}</p>
+
+            <div className="mt-6 space-y-1">
+              {emailUrl && (
+                <ContactInfoItem
+                  icon={<Mail size={18} />}
+                  label="Email"
+                  value={emailUrl.replace('mailto:', '')}
+                  href={emailUrl}
+                  effect="envelope"
+                />
+              )}
+              <ContactInfoItem icon={<Phone size={18} />} label="Phone" value={PHONE_DISPLAY} href={PHONE_HREF} effect="pulse" />
+              <ContactInfoItem icon={<MapPin size={18} />} label="Location" value={LOCATION} effect="none" />
+              {linkedinUrl && (
+                <ContactInfoItem
+                  icon={<Linkedin size={18} />}
+                  label="LinkedIn"
+                  value="Connect on LinkedIn"
+                  href={linkedinUrl}
+                  effect="slide"
+                />
+              )}
+              {githubUrl && (
+                <ContactInfoItem
+                  icon={<Github size={18} />}
+                  label="GitHub"
+                  value="View my work"
+                  href={githubUrl}
+                  effect="terminal"
+                />
               )}
             </div>
+          </motion.div>
 
-            <div>
-              <label htmlFor="contact-email" className="mb-2 block text-sm text-fg-muted">
-                Email
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                value={form.email}
-                onChange={handleChange('email')}
-                className="w-full rounded-lg border border-border bg-bg-surface px-4 py-3 text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={errors.email ? 'contact-email-error' : undefined}
-              />
-              {errors.email && (
-                <p id="contact-email-error" className="mt-1 text-sm text-red-400">
-                  {errors.email}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="contact-subject" className="mb-2 block text-sm text-fg-muted">
-                Subject
-              </label>
-              <input
-                id="contact-subject"
-                value={form.subject}
-                onChange={handleChange('subject')}
-                className="w-full rounded-lg border border-border bg-bg-surface px-4 py-3 text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                aria-invalid={Boolean(errors.subject)}
-                aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-              />
-              {errors.subject && (
-                <p id="contact-subject-error" className="mt-1 text-sm text-red-400">
-                  {errors.subject}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="contact-message" className="mb-2 block text-sm text-fg-muted">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={5}
-                value={form.message}
-                onChange={handleChange('message')}
-                className="w-full rounded-lg border border-border bg-bg-surface px-4 py-3 text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={errors.message ? 'contact-message-error' : undefined}
-              />
-              {errors.message && (
-                <p id="contact-message-error" className="mt-1 text-sm text-red-400">
-                  {errors.message}
-                </p>
-              )}
-            </div>
-
-            <Button type="submit" disabled={mutation.isPending} className="w-full">
-              {mutation.isPending ? 'Sending…' : 'Send message'}
-            </Button>
-
-            {mutation.isSuccess && (
-              <p role="status" className="text-center text-sm text-accent">
-                Thanks — I'll get back to you soon.
-              </p>
-            )}
-            {mutation.isError && (
-              <p role="alert" className="text-center text-sm text-red-400">
-                {mutation.error instanceof ApiError
-                  ? mutation.error.message
-                  : 'Something went wrong sending your message. Please try again.'}
-              </p>
-            )}
-          </form>
-        </Reveal>
+          <div className="order-3 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <ContactForm />
+          </div>
+        </div>
       </Container>
     </section>
   );

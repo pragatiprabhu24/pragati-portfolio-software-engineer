@@ -65,7 +65,7 @@ export function Skills() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">Skills</h1>
+        <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Skills</h1>
         <button
           type="button"
           onClick={openCreate}
@@ -92,12 +92,12 @@ export function Skills() {
       </div>
 
       <AdminDialog open={dialogOpen} onClose={() => setDialogOpen(false)} titleId="skill-dialog-title">
-        <h2 id="skill-dialog-title" className="text-lg font-semibold text-slate-900">
+        <h2 id="skill-dialog-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           {editing ? 'Edit skill' : 'Add skill'}
         </h2>
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>
-            <label htmlFor="skill-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="skill-name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Name
             </label>
             <input
@@ -109,7 +109,7 @@ export function Skills() {
             />
           </div>
           <div>
-            <label htmlFor="skill-category" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="skill-category" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Category
             </label>
             <input
@@ -128,7 +128,7 @@ export function Skills() {
             </datalist>
           </div>
           <div>
-            <label htmlFor="skill-level" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="skill-level" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Level
             </label>
             <select
@@ -145,7 +145,7 @@ export function Skills() {
             </select>
           </div>
           <div>
-            <label htmlFor="skill-icon" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="skill-icon" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Icon
             </label>
             <select
@@ -162,7 +162,7 @@ export function Skills() {
             </select>
           </div>
           <div>
-            <label htmlFor="skill-order" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="skill-order" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
               Sort order
             </label>
             <input
@@ -177,7 +177,7 @@ export function Skills() {
             <button
               type="button"
               onClick={() => setDialogOpen(false)}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+              className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700"
             >
               Cancel
             </button>
@@ -190,7 +190,7 @@ export function Skills() {
             </button>
           </div>
           {mutation.isError && (
-            <p role="alert" className="text-sm text-red-600">
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
               {mutation.error instanceof ApiError ? mutation.error.message : 'Failed to save. Please try again.'}
             </p>
           )}

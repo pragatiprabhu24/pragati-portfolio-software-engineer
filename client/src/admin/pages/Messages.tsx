@@ -32,7 +32,7 @@ export function Messages() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold text-slate-900">Messages</h1>
+      <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Messages</h1>
 
       <div className="mt-6">
         <AdminTable<ContactMessage>
@@ -44,7 +44,7 @@ export function Messages() {
                 <button
                   type="button"
                   onClick={() => openMessage(row)}
-                  className={`text-left hover:underline ${row.isRead ? 'font-normal text-slate-700' : 'font-semibold text-slate-900'}`}
+                  className={`text-left hover:underline ${row.isRead ? 'font-normal text-slate-700 dark:text-slate-300' : 'font-semibold text-slate-900 dark:text-slate-100'}`}
                 >
                   {row.isRead ? '' : '● '}
                   {row.subject}
@@ -66,13 +66,13 @@ export function Messages() {
       <AdminDialog open={viewing !== null} onClose={() => setViewing(null)} titleId="message-dialog-title">
         {viewing && (
           <>
-            <h2 id="message-dialog-title" className="text-lg font-semibold text-slate-900">
+            <h2 id="message-dialog-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
               {viewing.subject}
             </h2>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               {viewing.name} &lt;{viewing.email}&gt; — {new Date(viewing.createdAt).toLocaleString()}
             </p>
-            <p className="mt-4 whitespace-pre-wrap text-sm text-slate-700">{viewing.message}</p>
+            <p className="mt-4 whitespace-pre-wrap text-sm text-slate-700 dark:text-slate-300">{viewing.message}</p>
             <div className="mt-6 flex justify-end gap-3">
               <button
                 type="button"
@@ -80,7 +80,7 @@ export function Messages() {
                   setDeleteTarget(viewing);
                   setViewing(null);
                 }}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+                className="rounded-lg px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
               >
                 Delete
               </button>

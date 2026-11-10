@@ -40,15 +40,15 @@ export function Profile() {
   }
 
   if (isLoading || !form) {
-    return <p className="text-sm text-slate-500">Loading…</p>;
+    return <p className="text-sm text-slate-500 dark:text-slate-400">Loading…</p>;
   }
 
   return (
     <div>
-      <h1 className="text-xl font-semibold text-slate-900">Profile</h1>
+      <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Profile</h1>
       <form onSubmit={handleSubmit} className="mt-6 max-w-2xl space-y-5">
         <div>
-          <label htmlFor="profile-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="profile-name" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Name
           </label>
           <input
@@ -60,7 +60,7 @@ export function Profile() {
           />
         </div>
         <div>
-          <label htmlFor="profile-title" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="profile-title" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Title
           </label>
           <input
@@ -72,7 +72,7 @@ export function Profile() {
           />
         </div>
         <div>
-          <label htmlFor="profile-intro" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="profile-intro" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Intro
           </label>
           <textarea
@@ -85,7 +85,7 @@ export function Profile() {
           />
         </div>
         <div>
-          <label htmlFor="profile-about" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="profile-about" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             About text
           </label>
           <textarea
@@ -103,7 +103,7 @@ export function Profile() {
           onChange={(url) => setForm({ ...form, profileImageUrl: url })}
         />
         <div>
-          <label htmlFor="profile-resume" className="mb-1.5 block text-sm font-medium text-slate-700">
+          <label htmlFor="profile-resume" className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300">
             Resume URL
           </label>
           <input
@@ -114,7 +114,7 @@ export function Profile() {
             placeholder="https://…"
             className={ADMIN_INPUT_CLASS}
           />
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
             Paste a link to your hosted resume PDF — direct PDF upload isn't supported yet.
           </p>
         </div>
@@ -126,12 +126,12 @@ export function Profile() {
           {mutation.isPending ? 'Saving…' : 'Save changes'}
         </button>
         {mutation.isSuccess && (
-          <p role="status" className="text-sm text-green-600">
+          <p role="status" className="text-sm text-green-600 dark:text-green-400">
             Saved.
           </p>
         )}
         {mutation.isError && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
             {mutation.error instanceof ApiError ? mutation.error.message : 'Failed to save. Please try again.'}
           </p>
         )}

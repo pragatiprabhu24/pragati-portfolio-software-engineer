@@ -7,6 +7,7 @@ import { Experience } from '@/sections/Experience';
 import { Projects } from '@/sections/Projects';
 import { Skills } from '@/sections/Skills';
 import { Education } from '@/sections/Education';
+import { CoursesLearning } from '@/sections/CoursesLearning';
 import { Contact } from '@/sections/Contact';
 import { ScrollTrigger, registerGsap } from '@/animations/gsap';
 
@@ -75,6 +76,7 @@ export function Home() {
       <Projects />
       <Skills />
       <Education />
+      <CoursesLearning />
       <Contact />
     </main>
   );
