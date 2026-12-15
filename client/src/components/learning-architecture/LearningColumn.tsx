@@ -13,7 +13,6 @@ interface LearningColumnProps {
   onToggleExpand: (id: string) => void;
   onHoverStart: (id: string) => void;
   onHoverEnd: () => void;
-  onOpenCertificate: (course: Course) => void;
 }
 
 export function LearningColumn({
@@ -26,7 +25,6 @@ export function LearningColumn({
   onToggleExpand,
   onHoverStart,
   onHoverEnd,
-  onOpenCertificate,
 }: LearningColumnProps) {
   return (
     <div className="flex-1">
@@ -53,7 +51,6 @@ export function LearningColumn({
               onToggleExpand={() => onToggleExpand(course.id)}
               onHoverStart={() => onHoverStart(course.id)}
               onHoverEnd={onHoverEnd}
-              onOpenCertificate={() => onOpenCertificate(course)}
             />
             {i < courses.length - 1 && (
               <div className="flex justify-center py-1" aria-hidden="true">

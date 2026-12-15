@@ -5,6 +5,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { IntroAnimation } from '@/components/IntroAnimation/IntroAnimation';
 import { ProfilePhotoReveal } from '@/components/IntroAnimation/ProfilePhotoReveal';
 import { getIntroTiming } from '@/components/IntroAnimation/introTiming';
+import { resolveProfilePhoto } from '@/config/profilePhoto';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -49,7 +50,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             transition={{ duration: timing.outroMs / 1000, ease: [0.4, 0, 0.2, 1] }}
             className="flex flex-col items-center gap-6 px-6"
           >
-            <ProfilePhotoReveal name={name} imageUrl={profile?.profileImageUrl} reducedMotion={reducedMotion} />
+            <ProfilePhotoReveal name={name} imageUrl={resolveProfilePhoto(profile?.profileImageUrl)} reducedMotion={reducedMotion} />
             {showName && <IntroAnimation onComplete={handleNameComplete} />}
           </motion.div>
         </motion.div>

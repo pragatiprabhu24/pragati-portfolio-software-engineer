@@ -19,7 +19,7 @@ export function ProjectsIntro() {
         transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="mt-4 font-heading text-4xl font-bold uppercase tracking-tight text-fg sm:text-5xl"
       >
-        Enter the Build
+        Things I&apos;ve Built
       </motion.h2>
       <motion.p
         initial={{ opacity: 0, y: 14 }}
@@ -28,7 +28,7 @@ export function ProjectsIntro() {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="mt-4 text-base text-fg-muted sm:text-lg"
       >
-        Scroll to step through what I've shipped — real code, real problems, real outcomes.
+        Everything I've shipped, at a glance — open any project for the full case study.
       </motion.p>
     </div>
   );

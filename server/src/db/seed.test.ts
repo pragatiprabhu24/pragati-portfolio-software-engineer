@@ -1,3 +1,4 @@
+import { eq } from 'drizzle-orm';
 import { describe, it, expect } from 'vitest';
 import { pushSchema } from './push.js';
 import { seed } from './seed.js';
@@ -26,12 +27,30 @@ describe('seed', () => {
     );
 
     const projectRows = await typedDb.select().from(projects);
-    expect(projectRows).toHaveLength(2);
+    expect(projectRows).toHaveLength(3);
+    expect(projectRows.map((p) => p.slug)).toContain('vivahcraft');
 
     const skillRows = await typedDb.select().from(skills);
     expect(skillRows.length).toBeGreaterThan(10);
 
     const settingsRows = await typedDb.select().from(siteSettings);
     expect(settingsRows).toHaveLength(1);
+  });
+
+  it('adds later projects to an already-populated database exactly once', async () => {
+    const { db } = await pushSchema(':memory:');
+    const typedDb = db as unknown as Database;
+
+    await seed(typedDb);
+    // Simulate a production DB seeded before VivahCraft existed.
+    await typedDb.delete(projects).where(eq(projects.slug, 'vivahcraft'));
+    expect(await typedDb.select().from(projects)).toHaveLength(2);
+
+    await seed(typedDb);
+    await seed(typedDb);
+
+    const rows = await typedDb.select().from(projects).where(eq(projects.slug, 'vivahcraft'));
+    expect(rows).toHaveLength(1);
+    expect(await typedDb.select().from(projects)).toHaveLength(3);
   });
 });

@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f0d19"/>
+      <stop offset="1" stop-color="#0a0a10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#7c6ff5" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7c6ff5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b8cff"/>
+      <stop offset="1" stop-color="#5b4be0"/>
+    </linearGradient>
+    <!-- "Generated" artwork tiles -->
+    <linearGradient id="img1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a8b"/>
+      <stop offset="0.55" stop-color="#ff6a88"/>
+      <stop offset="1" stop-color="#4b2a78"/>
+    </linearGradient>
+    <linearGradient id="img2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1fd1c1"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="img3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2b1055"/>
+      <stop offset="1" stop-color="#7597de"/>
+    </linearGradient>
+    <linearGradient id="img4" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6d365"/>
+      <stop offset="1" stop-color="#fda085"/>
+    </linearGradient>
+    <clipPath id="c1"><rect x="0" y="0" width="190" height="190" rx="14"/></clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="320" height="1000" fill="#121020"/>
+  <line x1="320" y1="0" x2="320" y2="1000" stroke="#2a2640"/>
+  <g transform="translate(32 36)">
+    <rect width="40" height="40" rx="12" fill="url(#accent)"/>
+    <path d="M20 9 l3.2 7.8 7.8 3.2 -7.8 3.2 -3.2 7.8 -3.2 -7.8 -7.8 -3.2 7.8 -3.2z" fill="#fff"/>
+    <text x="56" y="27" fill="#f2f1f8" font-size="19" font-weight="700">GenAI Playground</text>
+  </g>
+  <g transform="translate(32 112)">
+    <rect width="256" height="48" rx="12" fill="#7c6ff5" fill-opacity="0.14" stroke="#7c6ff5" stroke-opacity="0.5"/>
+    <text x="22" y="30" fill="#b9b0ff" font-size="16" font-weight="600">+  New chat</text>
+  </g>
+  <text x="34" y="206" fill="#6f6a88" font-size="12" font-weight="600" letter-spacing="2">TODAY</text>
+  <g font-size="15" fill="#a9a5bf">
+    <rect x="24" y="222" width="272" height="44" rx="10" fill="#1d1a30"/>
+    <circle cx="48" cy="244" r="5" fill="#7c6ff5"/>
+    <text x="64" y="249" fill="#e7e5f3">Quarterly report summary</text>
+    <circle cx="48" cy="292" r="5" fill="#3a3654"/>
+    <text x="64" y="297">Product launch visuals</text>
+    <circle cx="48" cy="338" r="5" fill="#3a3654"/>
+    <text x="64" y="343">Research: vector databases</text>
+  </g>
+  <text x="34" y="400" fill="#6f6a88" font-size="12" font-weight="600" letter-spacing="2">PREVIOUS 7 DAYS</text>
+  <g font-size="15" fill="#8a86a3">
+    <circle cx="48" cy="430" r="5" fill="#3a3654"/>
+    <text x="64" y="435">Translate onboarding docs</text>
+    <circle cx="48" cy="476" r="5" fill="#3a3654"/>
+    <text x="64" y="481">SQL query optimisation</text>
+    <circle cx="48" cy="522" r="5" fill="#3a3654"/>
+    <text x="64" y="527">Image: isometric office</text>
+    <circle cx="48" cy="568" r="5" fill="#3a3654"/>
+    <text x="64" y="573">Meeting notes → action items</text>
+  </g>
+  <!-- Admin / usage card -->
+  <g transform="translate(24 780)">
+    <rect width="272" height="112" rx="14" fill="#17142a" stroke="#2a2640"/>
+    <text x="20" y="32" fill="#8a86a3" font-size="13" font-weight="600">Workspace usage</text>
+    <rect x="20" y="50" width="232" height="8" rx="4" fill="#2a2640"/>
+    <rect x="20" y="50" width="158" height="8" rx="4" fill="url(#accent)"/>
+    <rect x="20" y="78" width="10" height="18" rx="2" fill="#7c6ff5" fill-opacity="0.5"/>
+    <rect x="36" y="70" width="10" height="26" rx="2" fill="#7c6ff5" fill-opacity="0.7"/>
+    <rect x="52" y="82" width="10" height="14" rx="2" fill="#7c6ff5" fill-opacity="0.5"/>
+    <rect x="68" y="66" width="10" height="30" rx="2" fill="#7c6ff5"/>
+    <rect x="84" y="74" width="10" height="22" rx="2" fill="#7c6ff5" fill-opacity="0.7"/>
+    <text x="252" y="92" fill="#b9b0ff" font-size="13" text-anchor="end" font-weight="600">68%</text>
+  </g>
+  <g transform="translate(32 930)">
+    <circle cx="18" cy="18" r="18" fill="#2a2640"/>
+    <text x="18" y="24" fill="#d8d4f0" font-size="14" font-weight="700" text-anchor="middle">PP</text>
+    <text x="50" y="16" fill="#e7e5f3" font-size="14" font-weight="600">Admin</text>
+    <text x="50" y="34" fill="#6f6a88" font-size="12">Enterprise workspace</text>
+  </g>
+
+  <!-- Top bar: model + modes -->
+  <g transform="translate(360 30)">
+    <rect width="250" height="46" rx="12" fill="#17142a" stroke="#2a2640"/>
+    <circle cx="26" cy="23" r="7" fill="#1fd1a1"/>
+    <text x="44" y="29" fill="#e7e5f3" font-size="16" font-weight="600">Multi-model · Auto</text>
+    <path d="M226 20 l6 6 6 -6" stroke="#8a86a3" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(640 30)" font-size="14" font-weight="600">
+    <rect width="78" height="46" rx="23" fill="#7c6ff5"/>
+    <text x="39" y="28" fill="#fff" text-anchor="middle">Chat</text>
+    <rect x="90" width="90" height="46" rx="23" fill="none" stroke="#2a2640"/>
+    <text x="135" y="28" fill="#a9a5bf" text-anchor="middle">Image</text>
+    <rect x="192" width="88" height="46" rx="23" fill="none" stroke="#2a2640"/>
+    <text x="236" y="28" fill="#a9a5bf" text-anchor="middle">Docs</text>
+    <rect x="292" width="100" height="46" rx="23" fill="none" stroke="#2a2640"/>
+    <text x="342" y="28" fill="#a9a5bf" text-anchor="middle">Search</text>
+    <rect x="404" width="144" height="46" rx="23" fill="none" stroke="#2a2640"/>
+    <text x="476" y="28" fill="#a9a5bf" text-anchor="middle">Deep research</text>
+  </g>
+  <g transform="translate(1500 30)">
+    <rect width="66" height="46" rx="12" fill="#17142a" stroke="#2a2640"/>
+    <circle cx="33" cy="23" r="9" fill="none" stroke="#8a86a3" stroke-width="2"/>
+    <circle cx="33" cy="23" r="3" fill="#8a86a3"/>
+  </g>
+
+  <!-- User message with attached document -->
+  <g transform="translate(860 120)">
+    <rect width="680" height="128" rx="20" fill="#7c6ff5" fill-opacity="0.16" stroke="#7c6ff5" stroke-opacity="0.35"/>
+    <rect x="22" y="20" width="230" height="48" rx="10" fill="#1d1a30" stroke="#3a3654"/>
+    <rect x="34" y="30" width="22" height="28" rx="4" fill="#ff6a88"/>
+    <text x="45" y="49" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">PDF</text>
+    <text x="68" y="42" fill="#e7e5f3" font-size="14" font-weight="600">Q3_report.pdf</text>
+    <text x="68" y="59" fill="#6f6a88" font-size="12">24 pages · 1.8 MB</text>
+    <text x="22" y="102" fill="#f2f1f8" font-size="18">Summarise the key findings and generate a launch visual.</text>
+  </g>
+
+  <!-- Assistant response -->
+  <g transform="translate(360 290)">
+    <rect width="40" height="40" rx="12" fill="url(#accent)"/>
+    <path d="M20 9 l3.2 7.8 7.8 3.2 -7.8 3.2 -3.2 7.8 -3.2 -7.8 -7.8 -3.2 7.8 -3.2z" fill="#fff"/>
+    <text x="60" y="18" fill="#e7e5f3" font-size="16" font-weight="700">Assistant</text>
+    <text x="60" y="38" fill="#6f6a88" font-size="13">Read 24 pages · searched 3 sources · 4.2s</text>
+
+    <text x="60" y="84" fill="#d8d4f0" font-size="18" font-weight="600">Key findings</text>
+    <g fill="#a9a5bf" font-size="16">
+      <circle cx="68" cy="113" r="3.5" fill="#7c6ff5"/>
+      <text x="82" y="119">Revenue grew 18% quarter-on-quarter, led by enterprise accounts.</text>
+      <circle cx="68" cy="145" r="3.5" fill="#7c6ff5"/>
+      <text x="82" y="151">Churn fell to 2.1% after the onboarding redesign.</text>
+      <circle cx="68" cy="177" r="3.5" fill="#7c6ff5"/>
+      <text x="82" y="183">Support volume is concentrated in billing — automation opportunity.</text>
+    </g>
+
+    <!-- Generated images -->
+    <text x="60" y="236" fill="#d8d4f0" font-size="18" font-weight="600">Generated visuals</text>
+    <g transform="translate(60 256)">
+      <g clip-path="url(#c1)">
+        <rect width="190" height="190" fill="url(#img1)"/>
+        <circle cx="120" cy="78" r="34" fill="#ffe3a3" fill-opacity="0.9"/>
+        <path d="M0 150 L50 104 L92 140 L140 92 L190 138 L190 190 L0 190Z" fill="#2a1446" fill-opacity="0.85"/>
+      </g>
+    </g>
+    <g transform="translate(266 256)">
+      <g clip-path="url(#c1)">
+        <rect width="190" height="190" fill="url(#img2)"/>
+        <circle cx="95" cy="95" r="56" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3"/>
+        <circle cx="95" cy="95" r="30" fill="#ffffff" fill-opacity="0.25"/>
+        <circle cx="140" cy="52" r="9" fill="#ffffff" fill-opacity="0.8"/>
+      </g>
+    </g>
+    <g transform="translate(472 256)">
+      <g clip-path="url(#c1)">
+        <rect width="190" height="190" fill="url(#img3)"/>
+        <rect x="40" y="60" width="44" height="130" fill="#140a2e" fill-opacity="0.8"/>
+        <rect x="92" y="34" width="54" height="156" fill="#1b0f3d" fill-opacity="0.85"/>
+        <rect x="150" y="84" width="40" height="106" fill="#140a2e" fill-opacity="0.8"/>
+        <g fill="#ffe3a3" fill-opacity="0.8">
+          <rect x="102" y="52" width="8" height="8"/><rect x="122" y="52" width="8" height="8"/>
+          <rect x="102" y="76" width="8" height="8"/><rect x="122" y="100" width="8" height="8"/>
+          <rect x="50" y="80" width="8" height="8"/><rect x="66" y="104" width="8" height="8"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(678 256)">
+      <g clip-path="url(#c1)">
+        <rect width="190" height="190" fill="url(#img4)"/>
+        <path d="M0 120 C40 90 80 150 120 116 S170 96 190 110 L190 190 L0 190Z" fill="#e85d75" fill-opacity="0.7"/>
+        <path d="M0 150 C50 130 90 170 140 146 S180 140 190 146 L190 190 L0 190Z" fill="#8e3b6b" fill-opacity="0.8"/>
+      </g>
+      <rect x="0" y="0" width="190" height="190" rx="14" fill="none" stroke="#9b8cff" stroke-width="3"/>
+      <rect x="128" y="12" width="50" height="26" rx="13" fill="#0f0d19" fill-opacity="0.8"/>
+      <text x="153" y="30" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">HD</text>
+    </g>
+
+    <!-- Sources -->
+    <g transform="translate(60 476)" font-size="13">
+      <text y="16" fill="#6f6a88" font-weight="600" letter-spacing="1.5">SOURCES</text>
+      <rect x="84" width="170" height="28" rx="14" fill="#17142a" stroke="#2a2640"/>
+      <circle cx="102" cy="14" r="5" fill="#1fd1a1"/>
+      <text x="114" y="19" fill="#a9a5bf">Q3_report.pdf · p.4</text>
+      <rect x="266" width="170" height="28" rx="14" fill="#17142a" stroke="#2a2640"/>
+      <circle cx="284" cy="14" r="5" fill="#7597de"/>
+      <text x="296" y="19" fill="#a9a5bf">market-trends.io</text>
+      <rect x="448" width="150" height="28" rx="14" fill="#17142a" stroke="#2a2640"/>
+      <circle cx="466" cy="14" r="5" fill="#fda085"/>
+      <text x="478" y="19" fill="#a9a5bf">industry-report</text>
+    </g>
+  </g>
+
+  <!-- Composer -->
+  <g transform="translate(360 848)">
+    <rect width="1206" height="110" rx="22" fill="#17142a" stroke="#3a3654"/>
+    <text x="28" y="44" fill="#6f6a88" font-size="17">Ask anything, attach files, or describe an image…</text>
+    <g stroke="#8a86a3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- paperclip -->
+      <path d="M40 84 l14 -14 a6 6 0 0 0 -8.5 -8.5 l-16 16 a10 10 0 0 0 14 14 l14 -14"/>
+      <!-- image -->
+      <rect x="78" y="62" width="26" height="22" rx="4"/>
+      <path d="M80 82 l8 -8 6 6 4 -4 6 6"/>
+      <!-- globe -->
+      <circle cx="136" cy="73" r="11"/>
+      <path d="M125 73 h22 M136 62 c-6 6 -6 16 0 22 c6 -6 6 -16 0 -22"/>
+      <!-- mic -->
+      <rect x="174" y="61" width="12" height="18" rx="6"/>
+      <path d="M169 74 a11 11 0 0 0 22 0 M180 85 v4"/>
+    </g>
+    <rect x="1134" y="54" width="48" height="40" rx="12" fill="url(#accent)"/>
+    <path d="M1158 84 v-20 M1150 72 l8 -8 8 8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,535 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
+>>
+endobj
+2 0 obj
+<<
+/Count 2
+/Kids [ 3 0 R 9 0 R ]
+/Type /Pages
+>>
+endobj
+3 0 obj
+<<
+/Contents 4 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+4 0 obj
+<<
+/Length 11222
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 54 773.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 18 Tf 22 TL 162.1428 0 Td (PRAGATI PRABHU) Tj T* -162.1428 0 Td ET
+Q
+Q
+q
+1 0 0 1 54 758.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 11.5 Tf 15 TL 190.594 0 Td (Full Stack Developer) Tj T* -190.594 0 Td ET
+Q
+Q
+q
+1 0 0 1 54 745.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3.5 Tm /F1 9.5 Tf 13 TL 23.6273 0 Td (Bengaluru, India | 9373146276 | pragatiprabhu9@gmail.com | linkedin.com/in/pragati-prabhu-b3a4b51b2) Tj T* -23.6273 0 Td ET
+Q
+Q
+q
+1 0 0 1 54 723.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (PROFESSIONAL SUMMARY) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 723.1898 cm
+q
+.7 w
+1 J
+0 0 0 RG
+n 0 0 m 487.2756 0 l S
+Q
+Q
+q
+1 0 0 1 54 618.3898 cm
+q
+BT 1 0 0 1 0 91.2 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Results-driven ) Tj /F2 9.6 Tf (Full Stack Developer) Tj /F1 9.6 Tf ( with ) Tj /F2 9.6 Tf (4 years) Tj /F1 9.6 Tf ( of experience in full-stack development using ) Tj /F2 9.6 Tf (Next.js) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (React.js) Tj /F1 9.6 Tf (,) Tj T* /F2 9.6 Tf (Java Spring Boot) Tj /F1 9.6 Tf ( and ) Tj /F2 9.6 Tf (Python) Tj /F1 9.6 Tf (. Currently an ) Tj /F2 9.6 Tf (Associate Software Engineer) Tj /F1 9.6 Tf ( working on the company's core) Tj T* /F2 9.6 Tf (healthcare product) Tj /F1 9.6 Tf ( \(a hospital management / ) Tj /F2 9.6 Tf (EHR platform) Tj /F1 9.6 Tf (\) while also delivering client projects ) Tj /F2 9.6 Tf (end-to-end) Tj /F1 9.6 Tf (.) Tj T* (Built the platform's ) Tj /F2 9.6 Tf (in-patient billing automation) Tj /F1 9.6 Tf (, which calculates room, doctor visit, lab and pharmacy charges) Tj T* (and collects them on ) Tj /F2 9.6 Tf (one final IP bill) Tj /F1 9.6 Tf (, replacing manual charge entry. Skilled in ) Tj /F2 9.6 Tf (microservice design) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (RESTful) Tj T* (APIs) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (PostgreSQL) Tj /F1 9.6 Tf ( schema design and migrations, ) Tj /F2 9.6 Tf (MyBatis) Tj /F1 9.6 Tf (, responsive UIs, and ) Tj /F2 9.6 Tf (AWS) Tj /F1 9.6 Tf ( \(EC2, S3, RDS, Lambda,) Tj T* (Elastic Beanstalk\). Works with ) Tj /F2 9.6 Tf (cross-functional teams) Tj /F1 9.6 Tf ( in ) Tj /F2 9.6 Tf (agile) Tj /F1 9.6 Tf ( environments, focused on clean code,) Tj T* (performance and business impact.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 596.3898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (TECHNICAL SKILLS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 595.6898 cm
+q
+.7 w
+1 J
+0 0 0 RG
+n 0 0 m 487.2756 0 l S
+Q
+Q
+q
+1 0 0 1 54 579.0898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F2 9.6 Tf 0 0 0 rg (Languages:) Tj /F1 9.6 Tf ( Java, JavaScript, TypeScript, Python, SQL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 566.4898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F2 9.6 Tf 0 0 0 rg (Frontend:) Tj /F1 9.6 Tf ( React.js, Next.js, Redux, HTML5, CSS3, Bootstrap, Tailwind CSS, Material UI) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 553.8898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F2 9.6 Tf 0 0 0 rg (Backend:) Tj /F1 9.6 Tf ( Java \(Spring Boot\), MyBatis, Node.js, Express.js, Python \(Flask, FastAPI\), REST APIs, Microservices) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 541.2898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F2 9.6 Tf 0 0 0 rg (Database:) Tj /F1 9.6 Tf ( PostgreSQL, MySQL, MongoDB \(schema design, migrations\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 528.6898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F2 9.6 Tf 0 0 0 rg (Cloud \(AWS\):) Tj /F1 9.6 Tf ( EC2, S3, RDS, Lambda, Elastic Beanstalk) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 516.0898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F2 9.6 Tf 0 0 0 rg (Tools:) Tj /F1 9.6 Tf ( Git, GitHub, Docker) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 494.0898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (PROFESSIONAL EXPERIENCE) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 493.3898 cm
+q
+.7 w
+1 J
+0 0 0 RG
+n 0 0 m 487.2756 0 l S
+Q
+Q
+q
+1 0 0 1 54 486.3898 cm
+Q
+q
+1 0 0 1 54 473.3898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL (Associate Software Engineer \227 Akni AI Private Limited) Tj T* ET
+Q
+Q
+q
+1 0 0 1 347.2756 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL 48.84 0 Td (Dec 2024 \226 Present) Tj T* -48.84 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54 461.3898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.6 Tm /F3 9.4 Tf 12 TL (Bengaluru, India) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 436.1898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 436.1898 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Develop and maintain full-stack features for the company's core ) Tj /F2 9.6 Tf (healthcare product) Tj /F1 9.6 Tf ( \(hospital management /) Tj T* /F2 9.6 Tf (EHR platform) Tj /F1 9.6 Tf (\) and client engagements using ) Tj /F2 9.6 Tf (Next.js) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (React.js) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (Java Spring Boot) Tj /F1 9.6 Tf (, and ) Tj /F2 9.6 Tf (Python) Tj /F1 9.6 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 410.9898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 410.9898 cm
+q
+BT 1 0 0 1 0 15.6 Tm -0.020658 Tw 12.6 TL /F1 9.6 Tf 0 0 0 rg (Built the platform's ) Tj /F2 9.6 Tf (in-patient \(IP\) billing automation) Tj /F1 9.6 Tf (, which calculates ) Tj /F2 9.6 Tf (room) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (doctor visit) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (lab) Tj /F1 9.6 Tf (, and ) Tj /F2 9.6 Tf (pharmacy) Tj /F1 9.6 Tf  T* 0 Tw (charges and consolidates them on ) Tj /F2 9.6 Tf (one final IP bill) Tj /F1 9.6 Tf (, replacing manual charge entry.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 385.7898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 385.7898 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Design ) Tj /F2 9.6 Tf (microservices) Tj /F1 9.6 Tf ( and ) Tj /F2 9.6 Tf (RESTful APIs) Tj /F1 9.6 Tf (, along with ) Tj /F2 9.6 Tf (PostgreSQL) Tj /F1 9.6 Tf ( schemas and migrations, that connect) Tj T* (frontend workflows to backend business logic; build responsive, ) Tj /F2 9.6 Tf (reusable UI components) Tj /F1 9.6 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 360.5898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 360.5898 cm
+q
+BT 1 0 0 1 0 15.6 Tm -0.128585 Tw 12.6 TL /F1 9.6 Tf 0 0 0 rg (Deliver client projects ) Tj /F2 9.6 Tf (end-to-end) Tj /F1 9.6 Tf ( and collaborate with ) Tj /F2 9.6 Tf (cross-functional teams) Tj /F1 9.6 Tf ( in ) Tj /F2 9.6 Tf (agile) Tj /F1 9.6 Tf ( sprints, balancing clean) Tj T* 0 Tw (code, ) Tj /F2 9.6 Tf (performance) Tj /F1 9.6 Tf (, and business impact.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 357.5898 cm
+Q
+q
+1 0 0 1 54 344.5898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL (Full Stack Developer \227 Rytsense Technology) Tj T* ET
+Q
+Q
+q
+1 0 0 1 347.2756 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL 42.17 0 Td (Feb 2024 \226 Nov 2024) Tj T* -42.17 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54 332.5898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.6 Tm /F3 9.4 Tf 12 TL (Chennai, India) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 307.3898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 307.3898 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Delivered full-stack features across multiple client projects using ) Tj /F2 9.6 Tf (React) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (React Native) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (Python) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (Django) Tj /F1 9.6 Tf (, and) Tj T* /F2 9.6 Tf (Flask) Tj /F1 9.6 Tf (, balancing scalability with development speed.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 282.1898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 282.1898 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Led migration of the company website from ) Tj /F2 9.6 Tf (React) Tj /F1 9.6 Tf ( to ) Tj /F2 9.6 Tf (Next.js) Tj /F1 9.6 Tf (, improving ) Tj /F2 9.6 Tf (page load performance) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (SEO) Tj /F1 9.6 Tf (, and) Tj T* (overall user experience.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 256.9898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 256.9898 cm
+q
+BT 1 0 0 1 0 15.6 Tm -0.096901 Tw 12.6 TL /F1 9.6 Tf 0 0 0 rg (Owned ) Tj /F2 9.6 Tf (end-to-end) Tj /F1 9.6 Tf ( development, ) Tj /F2 9.6 Tf (testing) Tj /F1 9.6 Tf (, and ) Tj /F2 9.6 Tf (deployment) Tj /F1 9.6 Tf ( of client projects, maintaining consistent quality and) Tj T* 0 Tw (delivery standards.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 253.9898 cm
+Q
+q
+1 0 0 1 54 240.9898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL (Software Developer \227 Footprynt) Tj T* ET
+Q
+Q
+q
+1 0 0 1 347.2756 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL 42.72 0 Td (Nov 2022 \226 Jan 2024) Tj T* -42.72 0 Td ET
+Q
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54 228.9898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.6 Tm /F3 9.4 Tf 12 TL (Mumbai, India) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 203.7898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 203.7898 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Built core frontend features including ) Tj /F2 9.6 Tf (influencer discovery) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (campaign scheduling) Tj /F1 9.6 Tf (, and a customizable) Tj T* /F2 9.6 Tf (analytics dashboard) Tj /F1 9.6 Tf ( for tracking social media metrics.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 178.5898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 178.5898 cm
+q
+BT 1 0 0 1 0 15.6 Tm -0.048831 Tw 12.6 TL /F1 9.6 Tf 0 0 0 rg (Designed and implemented a ) Tj /F2 9.6 Tf (tiered subscription model) Tj /F1 9.6 Tf ( that unlocked premium features, improving user value) Tj T* 0 Tw (and ) Tj /F2 9.6 Tf (retention) Tj /F1 9.6 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 153.3898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 153.3898 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Developed data-driven campaign reporting on ) Tj /F2 9.6 Tf (ROI) Tj /F1 9.6 Tf (, reach, and engagement metrics to support brand strategy) Tj T* (decisions.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 140.7898 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 3.6 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 140.7898 cm
+q
+BT 1 0 0 1 0 3 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Optimized ) Tj /F2 9.6 Tf (SEO) Tj /F1 9.6 Tf ( across company and platform sites, increasing ) Tj /F2 9.6 Tf (organic traffic) Tj /F1 9.6 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 118.7898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 11 Tf 14 TL (PROJECTS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 118.0898 cm
+q
+.7 w
+1 J
+0 0 0 RG
+n 0 0 m 487.2756 0 l S
+Q
+Q
+q
+1 0 0 1 54 111.0898 cm
+Q
+q
+1 0 0 1 54 98.08976 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 0 0 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 3 Tm /F2 10 Tf 13 TL (Hospital Management System \227 Full-Stack Healthcare Platform) Tj T* ET
+Q
+Q
+q
+1 0 0 1 347.2756 0 cm
+Q
+q
+Q
+Q
+Q
+q
+1 0 0 1 54 86.08976 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.6 Tm /F3 9.4 Tf 12 TL (Technologies: React.js, Java \(Spring Boot\), PostgreSQL) Tj T* ET
+Q
+Q
+q
+1 0 0 1 54 60.88976 cm
+BT /F1 8 Tf 9.6 TL ET
+0 0 0 rg
+BT 1 0 0 1 0 16.2 Tm (\177) Tj T* ET
+Q
+q
+1 0 0 1 66 60.88976 cm
+q
+BT 1 0 0 1 0 15.6 Tm 12.6 TL /F1 9.6 Tf 0 0 0 rg (Built a full-stack hospital management application supporting ) Tj /F2 9.6 Tf (patient record management) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (appointment) Tj T* (scheduling) Tj /F1 9.6 Tf (, ) Tj /F2 9.6 Tf (billing) Tj /F1 9.6 Tf (, and reporting for ) Tj /F2 9.6 Tf (healthcare) Tj /F1 9.6 Tf ( professionals.) Tj T* ET
+Q
+Q
+ 
+
+endstream
+endobj
+5 0 obj
+<<
+/F1 6 0 R
+/F2 7 0 R
+/F3 8 0 R
+>>
+endobj
+6 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica-Oblique
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/Contents 10 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 1566
+>>
+stream
+Gau0CgN)=4%"6H'i2tjrX]Y.Bhf9gJRl2)W/ME%cakW^`Kr!_Y:-ZH8j]`qL8MfDK,bp/@5b%r75Tt76-hMoK*8koCa-Rs&&^4,Yq`u<9hr%seoQ1d"G7OI')Kg\kGVZ-08';!E[so#!QeT-$Zd.?H\98Go"1"C`lQI7-^;0(sb^OcJDn!q$LG-k9]s9>2/onO1mE3!5?;jt:K[r_/<R*-Bi-cSP7]S[(/is6C*2S?Z/d.NoEm*01$]G.h<8N?t`E$\tk(_VK#klmT-5.fi9]mt0+Jso&%AZ<BJCRD?b_2pF9<3S#r>Y;UE#![LjcTq;hY>8NDUJ_'4Jscs:-m098XjLn5S<2e;S(^?%PX3FC%)2SgK1cT#=8B?Zu)4\HHXg$^TB1k<46\3[LtIF[bu<=KiUb_>7ejge7Qu6O+'f\!Q*H'-B0.B+XR=3nutseLSmN";opoZKTiCg84sh)XpFM+r5`]RdBnJfjR1^;=;jYbEa+0cA)cm)!8OLl6jEj=bPZ!figLGboLnC'MFMYR[ZR,AI"D'FdT7ZeD@"iD?=rM]$@-<="(K@!JMQJg[$*"30+oghW]]DS?RU8t.CI&mac>ICd^nA_W2hcV^78r0M&D(hNW!1ZLQb$N4WMo)k!,'L(HF>Y_g`9HKj[e>!*l$i<4sodQm#FrN"PD]X"p0FdaBAC5pnp,1mF5($>&Ra(WtCU#$g(s!mM)e[hBT9)!VtcAKKEH^l6jl^0V^Ph>kDC7(82fTb"Po]EqlI`[t@3k]tOX:nCA>7^+?e9IQKf-lTpE.4jpmX+Vt,?FEgtq4$pHqP,/O%>ONbgrf#ELkhaLq2JGIp5%T)-IC<Pj1/,UAK8rr\3iSBpeFfE<-D"Cr6W"hbkuG%IpLmfIbTd.57GO:9]I_rT4o/*pl%NSY$X_t2Q.#..6AJCj)!$-e]k1*CaIH)r.^s_9`l\goKm-Z-cr@RXK9*Ml(uShc6K08iY7F(S'mk6CnmL<P#O-%hE,8SEHZno@$'Vt^14Xa6K:Ic=AT%4EG0hn&OQenNjd2^L=dqpRH`Pf;=4do+<%65E^fBL1jS`QXHA@NVoR<_M,8M.M*fh5I8_N4G#IY\TL%lj(pDV8T5r3%'M=f'Ts"8UqmP_6q^.%^aUHF/1%*#-0F87MengiU%,Rm.(Y0<u")X@NE5tP/I3(bl,W:EC5DFDBBE4h8E.u_`;bH26@\TTZe'ptU)0:J,4=caf$$&r[L!k.([)&,aT'_tYM(7@^MSX9&mWc3TmU?(m:b1Q$5A)@Ml/.!X2a7dAC\,@J(:<qYda-b"On9/EoZ-8=0Aq;GST&H/ohp:o`F/r;1iQ>YP:)m"]I4)$\;u%jIo*iXQb0O":o"%(BLU`rm*p(^;)aA5c8qF8CVMs<ER5X/iQ!oq%R,@l0kWqS@4I8uQ=:&`_HJ[ph[Ep:"D7Z3L!43K75l<s@=@cT\@O]r$KL0N]/NmVbOgG]I$KV&(O*4Mjg<=Rqu&^)>P\9oK^;KhD[CFPAb1_Hc/T5?jXI)SHHn'o'3F\Cm[2)O\E()'F%]l9-S^$*jjgF$i93B^8eRE~>
+endstream
+endobj
+11 0 obj
+<<
+/Author (Pragati Prabhu)
+/CreationDate (D\07220261030053959\05300\04700\047)
+/Creator (\050unspecified\051)
+/Keywords (Full Stack Developer\054 React\056js\054 Next\056js\054 Java\054 Spring Boot\054 Python\054 AWS\054 Healthcare\054 EHR)
+/ModDate (D\07220261030053959\05300\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (Resume)
+/Title (Pragati Prabhu \055 Full Stack Developer Resume)
+/Trapped /False
+>>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000148 00000 n 
+0000000347 00000 n 
+0000011622 00000 n 
+0000011673 00000 n 
+0000011780 00000 n 
+0000011892 00000 n 
+0000012007 00000 n 
+0000012207 00000 n 
+0000013866 00000 n 
+trailer
+<<
+/Size 12
+/Root 1 0 R
+/Info 11 0 R
+/ID [ <b376bed78f19907e5f0d7f6106e8f6f4> <b376bed78f19907e5f0d7f6106e8f6f4> ]
+>>
+startxref
+14323
+%%EOF

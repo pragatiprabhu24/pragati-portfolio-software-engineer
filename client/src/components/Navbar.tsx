@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { Container } from './Container';
 import { NAV_ITEMS, NAV_SECTION_IDS } from '@/config/nav';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { ResumeNavButton } from '@/components/resume/ResumeDownload';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -44,6 +45,7 @@ export function Navbar() {
             </a>
           ))}
         </nav>
+        <ResumeNavButton className="hidden lg:inline-flex" />
         <button
           className="text-fg md:hidden"
           onClick={() => setMobileOpen((open) => !open)}
@@ -65,6 +67,7 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+          <ResumeNavButton className="mt-3" onClick={() => setMobileOpen(false)} />
         </nav>
       )}
     </header>

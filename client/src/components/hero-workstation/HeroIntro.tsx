@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { AnimatedLetter } from '@/components/IntroAnimation/AnimatedLetter';
+import { ResumeFileCard } from '@/components/resume/ResumeDownload';
 
 interface HeroIntroProps {
   name: string;
@@ -106,6 +107,8 @@ export function HeroIntro({ name, title }: HeroIntroProps) {
         transition={{ duration: 0.6, delay: 1.9 }}
         className="mt-10 flex flex-col items-center gap-6"
       >
+        <ResumeFileCard />
+
         <button
           type="button"
           onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}

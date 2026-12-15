@@ -26,7 +26,7 @@ export function LearningStats() {
 
   return (
     <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4 px-6 sm:grid-cols-4">
-      <StatTile value={COURSES.length} label="Courses" delay={0} />
+      <StatTile value={COURSES.length} label="Topics" delay={0} />
       <StatTile value={frontendCount} label="Frontend" delay={0.08} />
       <StatTile value={backendCount} label="Backend" delay={0.16} />
 

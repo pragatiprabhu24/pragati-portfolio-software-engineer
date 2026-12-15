@@ -13,7 +13,6 @@ interface CourseNodeProps {
   onToggleExpand: () => void;
   onHoverStart: () => void;
   onHoverEnd: () => void;
-  onOpenCertificate: () => void;
 }
 
 const STATUS_LABELS: Record<Course['status'], string> = {
@@ -31,7 +30,6 @@ export function CourseNode({
   onToggleExpand,
   onHoverStart,
   onHoverEnd,
-  onOpenCertificate,
 }: CourseNodeProps) {
   const offsetX = side === 'left' ? -60 : 60;
 
@@ -77,7 +75,7 @@ export function CourseNode({
       </button>
 
       <AnimatePresence initial={false}>
-        {isExpanded && <CourseDetails course={course} onOpenCertificate={onOpenCertificate} />}
+        {isExpanded && <CourseDetails course={course} />}
       </AnimatePresence>
     </motion.div>
   );

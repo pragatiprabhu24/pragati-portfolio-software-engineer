@@ -1,18 +1,9 @@
-// Structured course/learning data for the "My Learning Architecture" section.
+// Structured data for the "What I've Learned" section.
 //
-// Titles and technologies below are grounded in skills already confirmed
-// real via the Skills CMS (React.js, TypeScript, JavaScript, Java, Spring
-// Boot, PostgreSQL, HTML/CSS/Material UI — see /admin/skills). No specific
-// course provider, completion year, or certificate is asserted anywhere:
-// this portfolio has no verified certificates yet, so `provider`, `year`,
-// and `certificateUrl` are deliberately left unset. The UI renders those
-// fields conditionally (same pattern used for Projects' GitHub/live links),
-// so nothing false is ever displayed to a visitor.
-//
-// To add or edit an entry, just edit this array — no component changes
-// needed. Fill in `provider` / `year` / `certificateUrl` once you have a
-// real credential to link, and the "View Certificate" button appears
-// automatically.
+// These are self-taught / hands-on learning topics, not formal courses or
+// certifications — titles and technologies are grounded in skills already
+// confirmed via the Skills CMS (/admin/skills). To add or edit a topic, just
+// edit this array — no component changes needed.
 
 export type CourseCategory = 'frontend' | 'backend';
 export type CourseStatus = 'practiced' | 'exploring';
@@ -26,9 +17,6 @@ export interface Course {
   skills: string[];
   technologies: string[];
   status: CourseStatus;
-  provider?: string;
-  year?: number;
-  certificateUrl?: string;
 }
 
 export const COURSES: Course[] = [
@@ -123,7 +111,7 @@ export interface SkillFlowStage {
 }
 
 export const SKILL_FLOW_STAGES: SkillFlowStage[] = [
-  { id: 'course', label: 'Course', description: 'Structured learning' },
+  { id: 'learn', label: 'Learn', description: 'Self-driven study & practice' },
   { id: 'knowledge', label: 'Knowledge', description: 'Concepts become understanding' },
   { id: 'project', label: 'Project', description: 'Understanding becomes implementation' },
   { id: 'experience', label: 'Experience', description: 'Implementation becomes engineering' },

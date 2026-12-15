@@ -15,7 +15,7 @@ export function SkillFlow() {
         transition={{ duration: 0.5 }}
         className="text-center font-mono text-xs uppercase tracking-[0.25em] text-accent/80"
       >
-        From Course to Code
+        From Learning to Code
       </motion.p>
 
       <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:gap-2">

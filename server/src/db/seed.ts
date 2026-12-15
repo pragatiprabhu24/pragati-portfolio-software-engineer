@@ -82,9 +82,39 @@ async function seedExperiences(db: Database) {
   ]);
 }
 
+// Projects added after the initial launch. seedProjects() only bulk-inserts
+// into an empty table, so these are inserted individually by slug — that way
+// an already-populated (production) database picks them up on the next
+// server start without duplicating anything.
+const LATER_PROJECTS: (typeof projects.$inferInsert)[] = [
+  {
+    name: 'VivahCraft',
+    slug: 'vivahcraft',
+    description:
+      'A free marriage biodata maker for 9 Indian languages — templates, live preview, and a print-ready PDF in minutes.',
+    detailedDescription:
+      "Marriage biodata is usually typed in English or squeezed into a Word template that can't handle Indian scripts, yet the parents and grandparents reading it often prefer their own language. VivahCraft lets families create a biodata in English, Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, Kannada, or Malayalam — the whole site switches language, not only the document. It ships proper fonts for every script, multiple templates with font styles and colours, a live preview while you type, and a completion tracker that ticks off each section so nothing important is missed. Built with React and TypeScript on the front end and Node/Express with Prisma and PostgreSQL behind it, hosted on Vercel and Render with photos stored on S3.",
+    technologies: JSON.stringify(['React.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express.js', 'Prisma', 'PostgreSQL', 'AWS S3']),
+    category: 'Side Project',
+    images: JSON.stringify([]),
+    githubUrl: 'https://github.com/pragatiprabhu24/marriage-biodata-maker',
+    liveUrl: null,
+    featured: true,
+    sortOrder: 3,
+  },
+];
+
 async function seedProjects(db: Database) {
   const [row] = await db.select({ value: count() }).from(projects);
-  if (row && row.value > 0) return;
+  if (!row || row.value === 0) await seedInitialProjects(db);
+
+  for (const project of LATER_PROJECTS) {
+    const [existing] = await db.select({ id: projects.id }).from(projects).where(eq(projects.slug, project.slug)).limit(1);
+    if (!existing) await db.insert(projects).values(project);
+  }
+}
+
+async function seedInitialProjects(db: Database) {
   await db.insert(projects).values([
     {
       name: 'Hospital Management System',

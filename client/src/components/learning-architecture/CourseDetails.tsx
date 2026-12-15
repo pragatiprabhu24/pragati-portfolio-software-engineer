@@ -1,14 +1,13 @@
 import { motion } from 'framer-motion';
-import { Award, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { TechBadge } from '@/components/experience-journey/TechBadge';
 import type { Course } from './coursesData';
 
 interface CourseDetailsProps {
   course: Course;
-  onOpenCertificate: () => void;
 }
 
-export function CourseDetails({ course, onOpenCertificate }: CourseDetailsProps) {
+export function CourseDetails({ course }: CourseDetailsProps) {
   return (
     <motion.div
       initial={{ height: 0, opacity: 0 }}
@@ -35,20 +34,6 @@ export function CourseDetails({ course, onOpenCertificate }: CourseDetailsProps)
             <TechBadge key={tech} label={tech} />
           ))}
         </div>
-
-        {course.year && <p className="mt-4 font-mono text-xs text-fg-muted/70">{course.year}</p>}
-
-        {course.certificateUrl && (
-          <button
-            type="button"
-            onClick={onOpenCertificate}
-            data-cursor="hover"
-            className="mt-5 flex items-center gap-2 rounded-full border border-accent bg-accent/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-accent transition-colors hover:bg-accent hover:text-bg"
-          >
-            <Award size={14} aria-hidden="true" />
-            View Certificate
-          </button>
-        )}
       </div>
     </motion.div>
   );

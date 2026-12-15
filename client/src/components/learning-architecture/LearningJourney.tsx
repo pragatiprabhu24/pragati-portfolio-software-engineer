@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { ConnectionLine } from './ConnectionLine';
 import { LearningColumn } from './LearningColumn';
-import { CertificateModal } from './CertificateModal';
-import { COURSES, type Course } from './coursesData';
+import { COURSES } from './coursesData';
 
 interface LearningJourneyProps {
   reducedMotion: boolean;
@@ -11,7 +10,6 @@ interface LearningJourneyProps {
 export function LearningJourney({ reducedMotion }: LearningJourneyProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [certificateFor, setCertificateFor] = useState<Course | null>(null);
 
   const frontend = COURSES.filter((c) => c.category === 'frontend');
   const backend = COURSES.filter((c) => c.category === 'backend');
@@ -33,7 +31,6 @@ export function LearningJourney({ reducedMotion }: LearningJourneyProps) {
           onToggleExpand={handleToggleExpand}
           onHoverStart={setHoveredId}
           onHoverEnd={() => setHoveredId(null)}
-          onOpenCertificate={setCertificateFor}
         />
 
         <ConnectionLine reducedMotion={reducedMotion} />
@@ -48,11 +45,8 @@ export function LearningJourney({ reducedMotion }: LearningJourneyProps) {
           onToggleExpand={handleToggleExpand}
           onHoverStart={setHoveredId}
           onHoverEnd={() => setHoveredId(null)}
-          onOpenCertificate={setCertificateFor}
         />
       </div>
-
-      <CertificateModal course={certificateFor} onClose={() => setCertificateFor(null)} />
     </div>
   );
 }

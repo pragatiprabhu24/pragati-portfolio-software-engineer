@@ -8,6 +8,7 @@ import { StatusBadge } from '@/components/contact/StatusBadge';
 import { DeveloperImagePanel } from '@/components/contact/DeveloperImagePanel';
 import { ContactInfoItem } from '@/components/contact/ContactInfoItem';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { resolveProfilePhoto } from '@/config/profilePhoto';
 import type { SocialLink } from '@/types';
 
 // No CMS field exists for phone (the original data model never included one —
@@ -74,7 +75,7 @@ export function Contact() {
 
         <div className="mt-20 grid grid-cols-1 gap-y-16 gap-x-16 lg:grid-cols-[45%_55%]">
           <div className="order-1 lg:col-start-1 lg:row-start-1">
-            <DeveloperImagePanel name={name} title={title} imageUrl={profile?.profileImageUrl ?? null} />
+            <DeveloperImagePanel name={name} title={title} imageUrl={resolveProfilePhoto(profile?.profileImageUrl)} />
           </div>
 
           <motion.div

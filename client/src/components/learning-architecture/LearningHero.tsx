@@ -29,7 +29,7 @@ export function LearningHero() {
         transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         className="mt-4 font-heading text-4xl font-bold tracking-tight text-fg sm:text-5xl"
       >
-        Courses &amp; Certifications
+        What I&apos;ve Learned
       </motion.h2>
 
       <motion.p
