@@ -22,7 +22,8 @@ Server runs on `http://localhost:4000` by default.
 - `npm run typecheck` — `tsc --noEmit`
 - `npm run lint` — ESLint
 - `npm test` — vitest
-- `npm run db:push` — create tables from the schema (dev/local; no migration history)
+- `npm run db:push` — apply pending migrations from `drizzle/` (also runs automatically on every server start)
+- `npm run db:generate` — after editing `src/db/schema.ts`, generate a new SQL migration into `drizzle/` and commit it
 - `npm run db:seed` — idempotently seed the admin user and initial content
 
 ## API overview
@@ -41,4 +42,4 @@ Admin (requires `admin_token` cookie from `POST /api/admin/login`): every method
 
 ## Production deployment
 
-The server creates its tables and seeds initial content on every boot (both idempotent), so a fresh database needs no manual setup. For a hosted Turso database set `DATABASE_URL=libsql://…` and `DATABASE_AUTH_TOKEN`. Uploads are stored in the database rather than on disk, so hosts with ephemeral filesystems (Render free plan) are fine. See the root `README.md` and `render.yaml` for the free Render + Vercel + Turso setup.
+The server creates its tables and seeds initial content on every boot (both idempotent), so a fresh database needs no manual setup. The database is Postgres: in production set `DATABASE_URL` to a Neon connection string (`postgresql://…?sslmode=require`); locally the default `pglite:./data/pglite` runs an embedded Postgres (PGlite) with nothing to install, and tests use an in-memory one. Uploads are stored in the database rather than on disk, so hosts with ephemeral filesystems (Render free plan) are fine. See the root `README.md` and `render.yaml` for the free Render + Vercel + Neon setup.

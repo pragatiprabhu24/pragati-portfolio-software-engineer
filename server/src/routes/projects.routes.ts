@@ -27,12 +27,15 @@ const updateSchema = createSchema.partial();
 
 const JSON_ARRAY_FIELDS = ['technologies', 'images'] as const;
 
+// Postgres SQLSTATE for unique_violation (same code from Neon and PGlite).
+const PG_UNIQUE_VIOLATION = '23505';
+
 function isUniqueSlugViolation(err: unknown): boolean {
   return (
     typeof err === 'object' &&
     err !== null &&
     'code' in err &&
-    (err as { code?: unknown }).code === 'SQLITE_CONSTRAINT_UNIQUE'
+    (err as { code?: unknown }).code === PG_UNIQUE_VIOLATION
   );
 }
 

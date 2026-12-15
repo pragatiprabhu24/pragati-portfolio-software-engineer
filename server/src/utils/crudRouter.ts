@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { eq, asc } from 'drizzle-orm';
 import type { AnyColumn } from 'drizzle-orm';
-import type { SQLiteTable } from 'drizzle-orm/sqlite-core';
+import type { PgTable } from 'drizzle-orm/pg-core';
 import type { ZodSchema } from 'zod';
 import type { Database } from '../db/client.js';
 import { AppError } from './AppError.js';
@@ -13,7 +13,7 @@ import { withUpdatedAt } from './withUpdatedAt.js';
 
 interface CrudOptions {
   db: Database;
-  table: SQLiteTable & { id: AnyColumn; sortOrder?: AnyColumn };
+  table: PgTable & { id: AnyColumn; sortOrder?: AnyColumn };
   createSchema: ZodSchema;
   updateSchema: ZodSchema;
   /** Fields that are arrays of strings in the API but stored as JSON TEXT columns. */

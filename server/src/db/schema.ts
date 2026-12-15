@@ -1,26 +1,26 @@
-import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+import { pgTable, text, integer, serial, boolean } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
-// SQLite's bare `current_timestamp` renders as "YYYY-MM-DD HH:MM:SS" (no `T`,
-// no `Z`), which is not valid ISO 8601 and is ambiguous about timezone
-// (some clients parse it as local time, others reject it outright). Format
-// explicitly as ISO 8601 UTC instead.
-const isoNow = sql`(strftime('%Y-%m-%dT%H:%M:%fZ','now'))`;
+// Timestamps are stored as ISO 8601 UTC strings ("2026-01-02T03:04:05.678Z")
+// rather than native `timestamp` columns, so the API returns exactly what
+// `new Date().toISOString()` (see withUpdatedAt) produces and the client
+// never sees two formats.
+const isoNow = sql`(to_char(now() at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"'))`;
 
 const timestamps = {
   createdAt: text('created_at').notNull().default(isoNow),
   updatedAt: text('updated_at').notNull().default(isoNow),
 };
 
-export const adminUsers = sqliteTable('admin_users', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const adminUsers = pgTable('admin_users', {
+  id: serial('id').primaryKey(),
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
   ...timestamps,
 });
 
-export const profile = sqliteTable('profile', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const profile = pgTable('profile', {
+  id: serial('id').primaryKey(),
   name: text('name').notNull(),
   title: text('title').notNull(),
   intro: text('intro').notNull(),
@@ -30,16 +30,16 @@ export const profile = sqliteTable('profile', {
   ...timestamps,
 });
 
-export const socialLinks = sqliteTable('social_links', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const socialLinks = pgTable('social_links', {
+  id: serial('id').primaryKey(),
   platform: text('platform').notNull(),
   url: text('url').notNull(),
   sortOrder: integer('sort_order').notNull().default(0),
   ...timestamps,
 });
 
-export const experiences = sqliteTable('experiences', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const experiences = pgTable('experiences', {
+  id: serial('id').primaryKey(),
   company: text('company').notNull(),
   position: text('position').notNull(),
   location: text('location').notNull(),
@@ -52,8 +52,8 @@ export const experiences = sqliteTable('experiences', {
   ...timestamps,
 });
 
-export const projects = sqliteTable('projects', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const projects = pgTable('projects', {
+  id: serial('id').primaryKey(),
   name: text('name').notNull(),
   slug: text('slug').notNull().unique(),
   description: text('description').notNull(),
@@ -63,13 +63,13 @@ export const projects = sqliteTable('projects', {
   images: text('images').notNull().default('[]'),
   githubUrl: text('github_url'),
   liveUrl: text('live_url'),
-  featured: integer('featured', { mode: 'boolean' }).notNull().default(false),
+  featured: boolean('featured').notNull().default(false),
   sortOrder: integer('sort_order').notNull().default(0),
   ...timestamps,
 });
 
-export const skills = sqliteTable('skills', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const skills = pgTable('skills', {
+  id: serial('id').primaryKey(),
   name: text('name').notNull(),
   category: text('category').notNull(),
   level: text('level', { enum: ['familiar', 'proficient', 'advanced'] }).notNull(),
@@ -78,8 +78,8 @@ export const skills = sqliteTable('skills', {
   ...timestamps,
 });
 
-export const education = sqliteTable('education', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const education = pgTable('education', {
+  id: serial('id').primaryKey(),
   institution: text('institution').notNull(),
   degree: text('degree').notNull(),
   startDate: text('start_date').notNull(),
@@ -89,8 +89,8 @@ export const education = sqliteTable('education', {
   ...timestamps,
 });
 
-export const siteSettings = sqliteTable('site_settings', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const siteSettings = pgTable('site_settings', {
+  id: serial('id').primaryKey(),
   heroHeadline: text('hero_headline').notNull(),
   heroSubtext: text('hero_subtext').notNull(),
   themeMode: text('theme_mode', { enum: ['dark', 'light'] }).notNull().default('dark'),
@@ -103,13 +103,13 @@ export const siteSettings = sqliteTable('site_settings', {
   ...timestamps,
 });
 
-export const contactMessages = sqliteTable('contact_messages', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const contactMessages = pgTable('contact_messages', {
+  id: serial('id').primaryKey(),
   name: text('name').notNull(),
   email: text('email').notNull(),
   subject: text('subject').notNull(),
   message: text('message').notNull(),
-  isRead: integer('is_read', { mode: 'boolean' }).notNull().default(false),
+  isRead: boolean('is_read').notNull().default(false),
   createdAt: text('created_at').notNull().default(isoNow),
 });
 
@@ -117,8 +117,8 @@ export const contactMessages = sqliteTable('contact_messages', {
 // on local disk: free hosts like Render wipe the filesystem on every restart
 // and redeploy, so disk-stored uploads would silently vanish. Files are
 // capped at 5MB by the upload route, which keeps rows comfortably small.
-export const uploads = sqliteTable('uploads', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
+export const uploads = pgTable('uploads', {
+  id: serial('id').primaryKey(),
   filename: text('filename').notNull().unique(),
   mimeType: text('mime_type').notNull(),
   data: text('data').notNull(),
